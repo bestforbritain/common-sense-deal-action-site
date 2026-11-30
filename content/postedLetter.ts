@@ -10,6 +10,16 @@ export const letterFooter = {
 };
 
 /**
+ * Bold subject line printed under "Dear …" on every posted letter, so caseworkers can see
+ * at a glance what it's about. Not editable by the sender.
+ * [TODO JOSHUA: approve the wording, or switch off]
+ */
+export const letterSubject = {
+  enabled: true,
+  text: "EU membership and my business",
+};
+
+/**
  * Emails to the sender: the confirmation link, "we've received it" and "it's been posted".
  *
  * Off (decision 30 November 2026) until a transactional email provider is set up
@@ -35,9 +45,10 @@ export const postedCopy = {
     businessAddress: "Business address",
     businessAddressHint: "We print this on the letter so the recipient can reply. We’ve added your postcode.",
     email: "Your email address",
-    emailHint: "We’ll email you a link to confirm your letter. We won’t print it on the letter.",
+    emailHint: "We’ll email you a link to confirm your letter. We only print it on the letter if you tick the box below.",
     // Used while sender emails are off.
-    emailHintNoConfirm: "So we can contact you about your letter if we need to. We won’t print it on the letter.",
+    emailHintNoConfirm: "So we can contact you about your letter if we need to. We only print it on the letter if you tick the box below.",
+    printEmail: "Print my email address on the letter, so they can reply by email",
   },
   letterHeading: "Your letter",
   letterHint: "You can change any of the wording. Your letter must fit on one side of A4.",

@@ -9,6 +9,7 @@
  */
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { Fragment } from "react";
 import { Document, Font, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { letterFooter } from "@/content/postedLetter";
 import { LAYOUT, MAX_ADDRESS_LINES, MAX_LETTER_CHARACTERS, MM } from "./layout";
@@ -28,8 +29,8 @@ Font.registerHyphenationCallback((word) => [word]);
 const styles = StyleSheet.create({
   page: {
     paddingTop: LAYOUT.topClearMm * MM,
-    paddingLeft: LAYOUT.sideMarginMm * MM,
-    paddingRight: LAYOUT.sideMarginMm * MM,
+    paddingLeft: LAYOUT.leftMarginMm * MM,
+    paddingRight: LAYOUT.rightMarginMm * MM,
     paddingBottom: LAYOUT.bottomMarginMm * MM,
     fontFamily: FONT,
     fontSize: LAYOUT.fontSizePt,
@@ -40,24 +41,29 @@ const styles = StyleSheet.create({
   header: {
     position: "absolute",
     top: LAYOUT.header.topMm * MM,
-    right: LAYOUT.sideMarginMm * MM,
+    right: LAYOUT.rightMarginMm * MM,
     width: LAYOUT.header.widthMm * MM,
     textAlign: "right",
   },
-  businessName: { fontWeight: 600 },
-  date: { marginTop: 5 * MM },
+  // A simple letterhead: the business name, its address, a thin rule, then the date.
+  businessName: { fontWeight: 600, fontSize: LAYOUT.header.businessNamePt, marginBottom: 1.2 * MM },
+  rule: { borderTopWidth: LAYOUT.header.rulePt, borderTopColor: "#000000", marginTop: 3 * MM, marginBottom: 3 * MM },
+  subject: { fontWeight: 600, marginBottom: LAYOUT.paragraphGapPt },
   footer: {
     position: "absolute",
     bottom: 9 * MM,
-    left: LAYOUT.sideMarginMm * MM,
-    right: LAYOUT.sideMarginMm * MM,
+    left: LAYOUT.leftMarginMm * MM,
+    right: LAYOUT.rightMarginMm * MM,
     fontSize: 8,
     color: "#555555",
   },
 });
 
-/** The sender's business and the date, printed top right beside the envelope window. */
-export type LetterHeader = { businessName: string; businessAddress: string; date: Date };
+/**
+ * What a posted letter prints around the sender's text: the letterhead top right (business,
+ * address, email if they chose, date), and an optional bold subject line under "Dear …".
+ */
+export type LetterHeader = { businessName: string; businessAddress: string; email?: string; date: Date; subject?: string };
 
 /** "30 November 2026", in UK time. */
 export const formatLetterDate = (date: Date) =>
@@ -74,6 +80,15 @@ export function addressLines(address: string): string[] {
     .filter(Boolean);
   if (lines.length <= MAX_ADDRESS_LINES) return lines;
   return [...lines.slice(0, MAX_ADDRESS_LINES - 1), lines.slice(MAX_ADDRESS_LINES - 1).join(", ")];
+}
+
+/**
+ * An email address can't wrap at spaces, so a long one is split before the "@" to stay
+ * inside the letterhead. 36 characters is about the width of the block.
+ */
+export function emailLines(email: string): string[] {
+  const at = email.lastIndexOf("@");
+  return email.length > 36 && at > 0 ? [email.slice(0, at), email.slice(at)] : [email];
 }
 
 function LetterDocument({ text, header }: { text: string; header?: LetterHeader }) {
@@ -95,18 +110,20 @@ function LetterDocument({ text, header }: { text: string; header?: LetterHeader 
       <Page size={LAYOUT.pageSize} style={styles.page}>
         {header && (
           <View style={styles.header} fixed>
-            <Text>
-              {header.businessName.trim() && <Text style={styles.businessName}>{header.businessName.trim() + "\n"}</Text>}
-              {addressLines(header.businessAddress).join("\n")}
-            </Text>
-            <Text style={styles.date}>{formatLetterDate(header.date)}</Text>
+            {header.businessName.trim() && <Text style={styles.businessName}>{header.businessName.trim()}</Text>}
+            <Text>{[...addressLines(header.businessAddress), ...(header.email ? emailLines(header.email) : [])].join("\n")}</Text>
+            <View style={styles.rule} />
+            <Text>{formatLetterDate(header.date)}</Text>
           </View>
         )}
         <View>
           {paragraphs.map((p, i) => (
-            <Text key={i} style={styles.paragraph}>
-              {p}
-            </Text>
+            <Fragment key={i}>
+              {/* The subject goes after the salutation, or first if there isn't one. */}
+              {header?.subject && i === 0 && !/^dear\b/i.test(p) && <Text style={styles.subject}>{header.subject}</Text>}
+              <Text style={styles.paragraph}>{p}</Text>
+              {header?.subject && i === 0 && /^dear\b/i.test(p) && <Text style={styles.subject}>{header.subject}</Text>}
+            </Fragment>
           ))}
         </View>
         {letterFooter.enabled && (

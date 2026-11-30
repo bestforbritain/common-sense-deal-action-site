@@ -55,6 +55,7 @@ export function PostedLetterComposer({
   const [recipient, setRecipient] = useState<Recipient>(mpAvailable ? "mp" : "minister");
   const [sender, setSender] = useState<SenderDetails>({ senderName: "", role: "", businessName: "", businessAddress: verified.postcode });
   const [email, setEmail] = useState("");
+  const [printEmail, setPrintEmail] = useState(false);
   const [personal, setPersonal] = useState("");
   const [editedLetter, setEditedLetter] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
@@ -80,6 +81,7 @@ export function PostedLetterComposer({
     businessName: sender.businessName,
     businessAddress: sender.businessAddress,
     email,
+    printEmail,
     letterText,
   };
   // The preview is only valid for exactly these inputs.
@@ -211,6 +213,10 @@ export function PostedLetterComposer({
        
       />
       <TextField id="posted-email" label={text.fields.email} hint={senderEmails.enabled ? text.fields.emailHint : text.fields.emailHintNoConfirm} type="email" autoComplete="email" value={email} onChange={setEmail} error={errors.email} />
+      <div className={formStyles.checkbox}>
+        <input id="posted-print-email" type="checkbox" checked={printEmail} onChange={(e) => setPrintEmail(e.target.checked)} />
+        <label htmlFor="posted-print-email">{text.fields.printEmail}</label>
+      </div>
       <TextField
         id="posted-personal"
         label={personalParagraphPrompt.label}

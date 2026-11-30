@@ -23,6 +23,8 @@ const sender = {
   role: "Owner",
   businessName: "Sample Bakery Ltd",
   businessAddress: "1 Example Street\nManchester\nM1 1AE",
+  email: "hello@example.com",
+  printEmail: true,
 };
 const outDir = new URL("../phase4/stannp-proofs/", import.meta.url);
 await mkdir(outDir, { recursive: true });

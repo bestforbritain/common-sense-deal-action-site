@@ -20,5 +20,5 @@ export function parsePostedInput(body: unknown): PostedInput | null {
     letterText: str("letterText", MAX_LETTER),
   };
   if (!recipientType || Object.values(values).some((v) => v === null)) return null;
-  return { ...(values as Record<keyof typeof values, string>), recipientType };
+  return { ...(values as Record<keyof typeof values, string>), recipientType, printEmail: b.printEmail === true };
 }

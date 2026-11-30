@@ -21,10 +21,12 @@ export const LAYOUT = {
   pageSize: "A4" as const,
   /** Where the letter text starts: below Stannp's address block and barcode (ends ~80mm). */
   topClearMm: 90,
-  sideMarginMm: 23,
+  /** Lines the letter up with the left edge of the address Stannp prints (28.1mm). */
+  leftMarginMm: 28,
+  rightMarginMm: 23,
   bottomMarginMm: 18,
   /** Sender block and date, top right, clear of Stannp's address block (which ends ~80mm across). */
-  header: { topMm: 22, widthMm: 72 },
+  header: { topMm: 20, widthMm: 72, businessNamePt: 13.5, rulePt: 0.6 },
   fontSizePt: 10.5,
   lineHeight: 1.38,
   paragraphGapPt: 7.5,

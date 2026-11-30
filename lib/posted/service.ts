@@ -6,7 +6,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import { fill } from "@/content/copy";
-import { emailCopy, senderEmails } from "@/content/postedLetter";
+import { emailCopy, letterSubject, senderEmails } from "@/content/postedLetter";
 import { minister } from "@/content/minister";
 import { findSector } from "@/content/sectors";
 import { getConstituencyBySlug } from "@/lib/constituencies/store";
@@ -31,6 +31,8 @@ export type PostedInput = {
   businessAddress: string;
   email: string;
   letterText: string;
+  /** The sender ticked "print my email address on the letter". */
+  printEmail?: boolean;
 };
 
 export type FieldError = "senderName" | "role" | "businessName" | "businessAddress" | "email" | "letterText";
@@ -105,10 +107,15 @@ export async function previewLetter(input: PostedInput, now = new Date()): Promi
 }
 
 /** The sender block and date printed at the top of the letter, dated the day it's written. */
-export const letterHeader = (input: Pick<PostedInput, "businessName" | "businessAddress">, date: Date): LetterHeader => ({
+export const letterHeader = (
+  input: Pick<PostedInput, "businessName" | "businessAddress"> & Partial<Pick<PostedInput, "email" | "printEmail">>,
+  date: Date,
+): LetterHeader => ({
   businessName: input.businessName,
   businessAddress: input.businessAddress,
+  email: input.printEmail ? input.email?.trim() : undefined,
   date,
+  subject: letterSubject.enabled ? letterSubject.text : undefined,
 });
 
 export function validateFields(input: PostedInput): FieldError[] {

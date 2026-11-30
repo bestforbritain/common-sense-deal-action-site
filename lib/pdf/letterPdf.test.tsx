@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildLetter, letterTokens } from "@/lib/letters";
-import { addressLines, formatLetterDate, renderLetterPdf } from "./letterPdf";
+import { addressLines, emailLines, formatLetterDate, renderLetterPdf } from "./letterPdf";
 
 const sender = { senderName: "Sam Taylor", role: "Owner", businessName: "Taylor's Bakery", businessAddress: "1 High Street\nManchester\nM1 1AE" };
 const letter = (personal = "") =>
@@ -65,5 +65,22 @@ describe("posted letter header", () => {
     expect(addressLines("1 High Street,\nManchester\n\nM1 1AE")).toEqual(["1 High Street", "Manchester", "M1 1AE"]);
     expect(addressLines("Unit 4, Mill Lane, Leeds, LS1 1AA")).toEqual(["Unit 4", "Mill Lane", "Leeds", "LS1 1AA"]);
     expect(addressLines("a\nb\nc\nd\ne\nf\ng\nh")).toEqual(["a", "b", "c", "d", "e", "f, g, h"]);
+  });
+});
+
+describe("letterhead email", () => {
+  it("keeps short addresses on one line and splits long ones before the @", () => {
+    expect(emailLines("sam@example.com")).toEqual(["sam@example.com"]);
+    expect(emailLines("alexandra.montgomery-smythe@finefoods-provisions.co.uk")).toEqual(["alexandra.montgomery-smythe", "@finefoods-provisions.co.uk"]);
+  });
+
+  it("changes the PDF when an email is printed", async () => {
+    const text = letter();
+    const date = new Date("2026-11-30T12:00:00Z");
+    const [without, withEmail] = await Promise.all([
+      renderLetterPdf(text, { ...sender, date }),
+      renderLetterPdf(text, { ...sender, email: "sam@example.com", date }),
+    ]);
+    expect(without.ok && withEmail.ok && without.sha256 !== withEmail.sha256).toBe(true);
   });
 });

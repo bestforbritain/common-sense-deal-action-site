@@ -5,12 +5,14 @@ vi.mock("@/lib/mailer", () => ({ sendEmail: vi.fn(async () => {}) }));
 import { sendEmail } from "@/lib/mailer";
 import { buildLetter, letterTokens } from "@/lib/letters";
 import { renderLetterPdf } from "@/lib/pdf/letterPdf";
+import { letterSubject } from "@/content/postedLetter";
 import type { PostLetterInput, PostLetterResult } from "@/lib/stannp";
 import {
   approveLetters,
   confirmLetter,
   expireUnconfirmed,
   mpRecipient,
+  letterHeader,
   previewLetter,
   processQueue,
   rejectLetter,
@@ -57,6 +59,12 @@ beforeEach(async () => {
 });
 
 describe("previewLetter", () => {
+  it("prints the email only if the sender asked, and adds the subject line", () => {
+    const date = new Date();
+    expect(letterHeader(input(), date)).toMatchObject({ email: undefined, subject: letterSubject.text });
+    expect(letterHeader(input({ printEmail: true }), date).email).toBe("sam@example.com");
+  });
+
   it("returns the PDF and its hash", async () => {
     const preview = await previewLetter(input());
     expect(preview.ok && preview.sha256).toBe(sha);

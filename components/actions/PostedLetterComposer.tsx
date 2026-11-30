@@ -67,7 +67,8 @@ export function PostedLetterComposer({
   const [done, setDone] = useState(false);
 
   const tokens = letterTokens({ sectorSlug: sector.slug, constituency: constituency.name, mp, sender });
-  const suggested = buildLetter({ sectorSlug: sector.slug, recipient, tokens, personalParagraph: personal });
+  // The business address is printed at the top of a posted letter, not in the sign-off.
+  const suggested = buildLetter({ sectorSlug: sector.slug, recipient, tokens, personalParagraph: personal, signOffAddress: false });
   const letterText = editedLetter ?? suggested;
 
   const payload = {

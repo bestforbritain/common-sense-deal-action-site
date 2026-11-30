@@ -13,7 +13,7 @@ import snapshot from "../data/constituencies.json";
 import type { Constituency } from "../lib/constituencies/types";
 import { buildLetter, letterTokens } from "../lib/letters";
 import { renderLetterPdf } from "../lib/pdf/letterPdf";
-import { ministerRecipient, mpRecipient } from "../lib/posted/service";
+import { letterHeader, ministerRecipient, mpRecipient } from "../lib/posted/service";
 import { postLetter } from "../lib/stannp";
 
 const constituency = (snapshot as Constituency[]).find((c) => c.slug === "manchester-central")!;
@@ -33,8 +33,9 @@ for (const recipient of ["mp", "minister"] as const) {
     recipient,
     tokens: letterTokens({ sectorSlug: "retail", constituency: constituency.name, mp, sender }),
     personalParagraph: "We used to sell to shops in France and Ireland. Since 2021 the paperwork has made small orders uneconomic.",
+    signOffAddress: false,
   });
-  const rendered = await renderLetterPdf(text);
+  const rendered = await renderLetterPdf(text, letterHeader(sender, new Date()));
   if (!rendered.ok) throw new Error(`Rendering the ${recipient} letter failed: ${rendered.reason}`);
   await writeFile(new URL(`${recipient}-our-pdf.pdf`, outDir), rendered.pdf);
 

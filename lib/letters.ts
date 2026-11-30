@@ -45,17 +45,21 @@ export function letterTokens(options: {
  * opening, sector paragraph, personal paragraph (if any), the ask, sign-off.
  * Paragraphs are separated by blank lines; the sign-off's name, role and address lines
  * sit on consecutive lines under "Yours sincerely,".
+ *
+ * Posted letters print the address at the top instead, so pass `signOffAddress: false`.
  */
 export function buildLetter(options: {
   sectorSlug: string;
   recipient: Recipient;
   tokens: Record<string, string>;
   personalParagraph?: string;
+  signOffAddress?: boolean;
 }): string {
   const template: LetterTemplate = lettersFor(options.sectorSlug)[options.recipient];
   const fill = (s: string) => fillTokens(s, options.tokens);
   const personal = options.personalParagraph?.trim().slice(0, PERSONAL_PARAGRAPH_MAX);
-  const [closing, ...signature] = template.signOff;
+  const [closing, ...allSignature] = template.signOff;
+  const signature = options.signOffAddress === false ? allSignature.filter((line) => !line.includes("{businessAddress}")) : allSignature;
 
   return [
     ...template.opening.map(fill),

@@ -51,15 +51,22 @@ async function submitted(overrides: Partial<PostedInput> = {}) {
 beforeEach(async () => {
   vi.clearAllMocks();
   store = createMemoryStore();
-  const rendered = await renderLetterPdf(letterText);
-  if (!rendered.ok) throw new Error("render failed");
-  sha = rendered.sha256;
+  const preview = await previewLetter(input());
+  if (!preview.ok) throw new Error("render failed");
+  sha = preview.sha256;
 });
 
 describe("previewLetter", () => {
   it("returns the PDF and its hash", async () => {
     const preview = await previewLetter(input());
     expect(preview.ok && preview.sha256).toBe(sha);
+  });
+
+  it("prints the business and the date at the top, so the hash depends on the date", async () => {
+    const other = await previewLetter(input(), new Date(Date.now() - 2 * 86_400_000));
+    expect(other.ok && other.sha256).not.toBe(sha);
+    const pdf = await renderLetterPdf(letterText);
+    expect(pdf.ok && pdf.sha256).not.toBe(sha);
   });
 
   it("refuses a recipient that isn't available", async () => {
@@ -84,6 +91,17 @@ describe("submitLetter", () => {
     expect(result).toEqual({ ok: false, error: "preview-changed" });
   });
 
+  it("accepts a preview made the day before (just before midnight), but not older", async () => {
+    const now = new Date();
+    const dayBefore = await previewLetter(input(), new Date(now.getTime() - 86_400_000));
+    const twoDays = await previewLetter(input(), new Date(now.getTime() - 2 * 86_400_000));
+    if (!dayBefore.ok || !twoDays.ok) throw new Error("render failed");
+    expect(await submitLetter({ ...input(), previewSha256: twoDays.sha256 }, { origin: "", store, now, senderEmails: false })).toEqual({ ok: false, error: "preview-changed" });
+    const ok = await submitLetter({ ...input(), previewSha256: dayBefore.sha256 }, { origin: "", store, now, senderEmails: false });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect((await store.getLetter(ok.letterId))!.pdfSha256).toBe(dayBefore.sha256);
+  });
+
   it("lists missing fields", async () => {
     const result = await submitLetter({ ...input({ senderName: " ", email: "nope" }), previewSha256: sha }, { origin: "", store, senderEmails: true });
     expect(result).toEqual({ ok: false, error: "fields", fields: ["senderName", "email"] });
@@ -95,7 +113,7 @@ describe("submitLetter", () => {
     expect(again).toEqual({ ok: false, error: "duplicate" });
     // The Minister is a different recipient.
     const ministerText = letterText.replace("Dear Lucy Powell", "Dear Minister");
-    const rendered = await renderLetterPdf(ministerText);
+    const rendered = await previewLetter(input({ recipientType: "minister", letterText: ministerText }));
     const toMinister = await submitLetter({ ...input({ recipientType: "minister", letterText: ministerText }), previewSha256: rendered.ok ? rendered.sha256 : "" }, { origin: "", store, senderEmails: true });
     expect(toMinister.ok).toBe(true);
   });

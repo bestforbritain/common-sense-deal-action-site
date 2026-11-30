@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The posted-letter PDF fonts are read from disk (lib/pdf/letterPdf.tsx).
+  outputFileTracingIncludes: { "/api/letters/**": ["./lib/pdf/fonts/*.ttf"] },
   images: {
     // MP thumbnails from the UK Parliament Members API (fetched by the server, not the browser).
     remotePatterns: [{ protocol: "https", hostname: "members-api.parliament.uk", pathname: "/api/Members/**" }],

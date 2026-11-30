@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildLetter, letterTokens } from "@/lib/letters";
-import { renderLetterPdf } from "./letterPdf";
+import { addressLines, formatLetterDate, renderLetterPdf } from "./letterPdf";
 
 const sender = { senderName: "Sam Taylor", role: "Owner", businessName: "Taylor's Bakery", businessAddress: "1 High Street\nManchester\nM1 1AE" };
 const letter = (personal = "") =>
@@ -39,5 +39,31 @@ describe("renderLetterPdf", () => {
 
   it("refuses an empty letter", async () => {
     expect(await renderLetterPdf("  \n ")).toEqual({ ok: false, reason: "empty" });
+  });
+});
+
+describe("posted letter header", () => {
+  it("fits the longest letter, address at the top and a long personal paragraph, on one page", async () => {
+    const text = buildLetter({
+      sectorSlug: "wholesale-import-export",
+      recipient: "mp",
+      tokens: letterTokens({ sectorSlug: "wholesale-import-export", constituency: "Manchester Central", mp: { addressAs: null, displayName: "Lucy Powell" }, sender }),
+      personalParagraph: "We export cheese to France. ".repeat(36).slice(0, 1000),
+      signOffAddress: false,
+    });
+    expect(text).not.toContain("1 High Street");
+    const result = await renderLetterPdf(text, { ...sender, date: new Date("2026-11-30T23:30:00Z") });
+    expect(result).toMatchObject({ ok: true, pages: 1 });
+  });
+
+  it("dates letters in UK time", () => {
+    expect(formatLetterDate(new Date("2026-11-30T12:00:00Z"))).toBe("30 November 2026");
+    expect(formatLetterDate(new Date("2026-06-30T23:30:00Z"))).toBe("1 July 2026"); // BST
+  });
+
+  it("splits the address on line breaks, or commas if typed on one line, and caps its length", () => {
+    expect(addressLines("1 High Street,\nManchester\n\nM1 1AE")).toEqual(["1 High Street", "Manchester", "M1 1AE"]);
+    expect(addressLines("Unit 4, Mill Lane, Leeds, LS1 1AA")).toEqual(["Unit 4", "Mill Lane", "Leeds", "LS1 1AA"]);
+    expect(addressLines("a\nb\nc\nd\ne\nf\ng\nh")).toEqual(["a", "b", "c", "d", "e", "f, g, h"]);
   });
 });

@@ -13,7 +13,7 @@ import { getConstituencyBySlug } from "@/lib/constituencies/store";
 import type { Constituency, Mp } from "@/lib/constituencies/types";
 import { sendEmail } from "@/lib/mailer";
 import { flagsFor } from "@/lib/moderation";
-import { renderLetterPdf } from "@/lib/pdf/letterPdf";
+import { renderLetterPdf, type LetterHeader } from "@/lib/pdf/letterPdf";
 import { postLetter, type StannpRecipient } from "@/lib/stannp";
 import { isEmailFormat } from "@/lib/validation";
 import { DuplicateLetterError, getPostedStore, type PostedStore } from "./store";
@@ -97,12 +97,19 @@ export type PreviewResult =
   | { ok: true; pdf: Uint8Array; sha256: string }
   | { ok: false; error: "bad-request" | "too-long" | "empty" };
 
-export async function previewLetter(input: PostedInput): Promise<PreviewResult> {
+export async function previewLetter(input: PostedInput, now = new Date()): Promise<PreviewResult> {
   if (!(await resolve(input))) return { ok: false, error: "bad-request" };
-  const rendered = await renderLetterPdf(input.letterText);
+  const rendered = await renderLetterPdf(input.letterText, letterHeader(input, now));
   if (!rendered.ok) return { ok: false, error: rendered.reason };
   return { ok: true, pdf: rendered.pdf, sha256: rendered.sha256 };
 }
+
+/** The sender block and date printed at the top of the letter, dated the day it's written. */
+export const letterHeader = (input: Pick<PostedInput, "businessName" | "businessAddress">, date: Date): LetterHeader => ({
+  businessName: input.businessName,
+  businessAddress: input.businessAddress,
+  date,
+});
 
 export function validateFields(input: PostedInput): FieldError[] {
   const errors: FieldError[] = [];
@@ -130,13 +137,18 @@ export async function submitLetter(
   const fields = validateFields(input);
   if (fields.length) return { ok: false, error: "fields", fields };
 
-  const rendered = await renderLetterPdf(input.letterText);
+  const now = options.now ?? new Date();
+  let rendered = await renderLetterPdf(input.letterText, letterHeader(input, now));
   if (!rendered.ok) return { ok: false, error: rendered.reason === "too-long" ? "too-long" : "fields", fields: ["letterText"] };
-  // The PDF we post must be the PDF they previewed.
-  if (rendered.sha256 !== input.previewSha256) return { ok: false, error: "preview-changed" };
+  // The PDF we post must be the PDF they previewed. A preview made before midnight is
+  // dated the day before, so try that date too.
+  if (rendered.sha256 !== input.previewSha256) {
+    const yesterday = await renderLetterPdf(input.letterText, letterHeader(input, new Date(now.getTime() - 86_400_000)));
+    if (!yesterday.ok || yesterday.sha256 !== input.previewSha256) return { ok: false, error: "preview-changed" };
+    rendered = yesterday;
+  }
 
   const token = randomBytes(32).toString("base64url");
-  const now = options.now ?? new Date();
   let letter: Letter;
   try {
     letter = await store.insertLetter(

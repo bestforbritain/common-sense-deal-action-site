@@ -19,8 +19,8 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] **Sector-to-ONS mapping** (`content/sectors.ts`)
 - [ ] **Flagged words list** (`content/moderation.ts`)
 - [x] **Retention period:** indefinite (decided 30 November 2026). The retention job runs but removes nothing.
-- [ ] **Northern Ireland letter wording:** a Windsor Framework paragraph (“does not go far enough”) is now added to every NI letter, drafted 30 November 2026: approve the wording in `content/letters/shared.ts`. Earlier note: NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
-- [ ] **Letter wording sign-off:** `inputs/letters.md` is a draft. Its fact-check table lists nine claims still needing a source.
+- [x] **Northern Ireland letter wording:** a Windsor Framework paragraph (“does not go far enough”) is added to every NI letter; approved 30 November 2026 (`content/letters/shared.ts`). Earlier note: NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
+- [x] **Letter wording sign-off:** Joshua accepted the letters as written on 30 November 2026, including the nine claims in the fact-check table without further sourcing.
 - [x] **Postage class:** second class, Stannp's standard service with no add-on (decided 30 November 2026)
 - [ ] **Subdomain**
 
@@ -44,7 +44,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 ## 3. Checks on the preview deployment
 
 - [x] Run the MP refresh cron once and check `constituencies` has 650 rows
-- [ ] **Run migration 0005** (`supabase/migrations/0005_print_email_and_edits.sql`) in the Supabase SQL editor **before** deploying the review tools
+- [x] **Run migration 0005** (`supabase/migrations/0005_print_email_and_edits.sql`) in the Supabase SQL editor **before** deploying the review tools
 - [ ] Review letters one by one in Admin (**Review letters one by one**): spelling suggestions, save corrections, approve or reject and next
 - [ ] Email your MP, end to end, on a phone and on a desktop
 - [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin

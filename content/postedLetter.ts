@@ -12,7 +12,7 @@ export const letterFooter = {
 /**
  * Bold subject line printed under "Dear …" on every posted letter, so caseworkers can see
  * at a glance what it's about. Not editable by the sender.
- * [TODO JOSHUA: approve the wording, or switch off]
+ * Wording approved by Joshua, 30 November 2026.
  */
 export const letterSubject = {
   enabled: true,

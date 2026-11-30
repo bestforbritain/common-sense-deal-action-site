@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildLetterForm, isLivePosting, postLetter, type PostLetterInput, type PostingEnv } from "./stannp";
+import { buildLetterForm, getLetterStatus, isLivePosting, postLetter, type PostLetterInput, type PostingEnv } from "./stannp";
 
 const input = (livePostingSetting: boolean): PostLetterInput => ({
   letterId: "11111111-2222-3333-4444-555555555555",
@@ -78,5 +78,21 @@ describe("postLetter request", () => {
 
   it("refuses to run without an API key", async () => {
     await expect(postLetter(input(false), { env: {}, apiKey: "" })).rejects.toThrow("STANNP_API_KEY");
+  });
+});
+
+describe("getLetterStatus", () => {
+  it("GETs the letter with basic auth and returns its status in lower case", async () => {
+    const fetch = vi.fn(async () => Response.json({ success: true, data: { id: 5, status: "Dispatched" } }));
+    expect(await getLetterStatus(5, { fetch, apiKey: "key" })).toBe("dispatched");
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://api-eu1.stannp.com/v1/letters/get/5");
+    expect(init.method).toBeUndefined();
+    expect((init.headers as Record<string, string>).authorization).toBe(`Basic ${Buffer.from("key:").toString("base64")}`);
+  });
+
+  it("throws on an error response", async () => {
+    const fetch = vi.fn(async () => Response.json({ success: false, error: "Not found" }, { status: 404 }));
+    await expect(getLetterStatus(5, { fetch, apiKey: "key" })).rejects.toThrow("Not found");
   });
 });

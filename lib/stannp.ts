@@ -121,3 +121,24 @@ export async function postLetter(
     status: body.data.status ?? (live ? "received" : "test"),
   };
 }
+
+/**
+ * Reads one letter's status from Stannp (GET /letters/get/:id). Read-only: it can't
+ * print, post or charge anything. Used instead of webhooks, which our account doesn't have.
+ */
+export async function getLetterStatus(
+  stannpId: number,
+  deps: { fetch?: typeof fetch; apiKey?: string } = {},
+): Promise<string> {
+  const apiKey = deps.apiKey ?? process.env.STANNP_API_KEY;
+  if (!apiKey) throw new StannpError("STANNP_API_KEY is not set");
+  const res = await (deps.fetch ?? fetch)(`${STANNP_API}/letters/get/${encodeURIComponent(String(stannpId))}`, {
+    headers: { authorization: `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}` },
+    signal: AbortSignal.timeout(30_000),
+  });
+  const body = (await res.json().catch(() => ({ success: false, error: `HTTP ${res.status}` }))) as StannpResponse;
+  if (!res.ok || !body.success || !body.data?.status) {
+    throw new StannpError(`Couldn't read letter ${stannpId} from Stannp: ${body.error ?? `HTTP ${res.status}`}`);
+  }
+  return String(body.data.status).toLowerCase();
+}

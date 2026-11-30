@@ -107,7 +107,7 @@ STANNP_API_KEY="paste-the-key-here" npm run stannp:proof
 
 The proofs are saved to `phase4/stannp-proofs/`.
 
-Webhook: in Stannp's settings, add a webhook to `https://{site}/api/webhooks/stannp` for **mailpiece_status**, with a secret. Put the same secret in Vercel as `STANNP_WEBHOOK_SECRET` (**Sensitive**). Without it, the site refuses webhook calls.
+Status updates: our Stannp account has no webhooks, so an hourly cron (`/api/cron/stannp-status`) asks Stannp for each sent letter's status. It needs only `STANNP_API_KEY`. If webhooks become available later, add one to `https://{site}/api/webhooks/stannp` for **mailpiece_status**, with a secret, and put the same secret in Vercel as `STANNP_WEBHOOK_SECRET` (**Sensitive**).
 
 ## 7. Later
 

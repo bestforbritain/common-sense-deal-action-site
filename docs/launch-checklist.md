@@ -34,7 +34,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
   - [x] `RATE_LIMIT_SALT` and `CRON_SECRET`
 - [x] **Cloudflare Turnstile** widget, with keys in Vercel for Production (§5). Add the subdomain to its hostnames when chosen.
 - [ ] **Stannp:** API key in Vercel. `STANNP_LIVE` **not set** yet (§6).
-- [ ] **Stannp webhook:** in Stannp's settings, create a webhook to `https://{site}/api/webhooks/stannp` for `mailpiece_status`, with a secret. Put the same secret in Vercel as `STANNP_WEBHOOK_SECRET`.
+- [x] **Stannp status updates:** our Stannp account has no webhooks, so since 30 November 2026 an hourly cron (`/api/cron/stannp-status`, `lib/posted/statusPoll.ts`) asks Stannp for the status of each sent letter. Nothing to set up beyond the API key. The webhook route stays in the code, unused; if webhooks become available, point one at `https://{site}/api/webhooks/stannp` (`STANNP_WEBHOOK_SECRET` is already in Vercel for Production).
 - [ ] **Stannp return address:** confirm how undelivered letters are returned (it isn't documented for letters)
 - [ ] **Transactional email provider (optional for launch):** since 30 November 2026, posted letters skip email confirmation and go straight to staff approval (`senderEmails.enabled = false` in `content/postedLetter.ts`). Staff approve every letter, and nobody checks the sender owns the email address they gave. To bring confirmation back: choose a provider (UK or EU data handling), verify the sending domain, wire it into `lib/mailer.ts`, then set `senderEmails.enabled` to `true`.
 - [ ] **DPAs:** Supabase, Vercel, Stannp, Cloudflare (and the email provider, if one is added)
@@ -51,7 +51,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] Set a daily cap of 1, approve two letters, and check the second waits
 - [ ] Download each CSV export and check it in a spreadsheet
 - [ ] Do the manual accessibility checks in `docs/accessibility.md`
-- [ ] Do a test webhook from Stannp's settings page (it should return 200)
+- [ ] After the first live letter, check its status moves on in admin within an hour (sent → dispatched). Stannp doesn't publish its list of status names, so check the Stannp status shown on the letter matches one the code expects (`printing`, `dispatched`, `local_delivery`, `delivered`, `returned`, `cancelled`).
 
 ## 4. Go live (on Joshua's word)
 

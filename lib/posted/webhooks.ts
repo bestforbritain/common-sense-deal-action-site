@@ -1,6 +1,9 @@
 /**
  * Stannp webhooks (https://www.stannp.com/uk/direct-mail-api/webhooks).
  *
+ * Not used while our Stannp account has no webhooks: lib/posted/statusPoll.ts asks Stannp
+ * for each sent letter's status instead. Both go through applyStannpStatus().
+ *
  * - Authenticity: X-Stannp-Signature is an HMAC-SHA256 of the raw body, keyed with the
  *   secret set when the webhook was created. Stannp doesn't say whether it's hex or
  *   base64, so both are accepted, compared in constant time.
@@ -16,6 +19,7 @@ import { fill } from "@/content/copy";
 import { emailCopy, senderEmails } from "@/content/postedLetter";
 import { sendEmail } from "@/lib/mailer";
 import type { PostedStore } from "./store";
+import type { Letter } from "./types";
 
 export function verifyStannpSignature(rawBody: string, header: string | null, secret: string): boolean {
   if (!header || !secret) return false;
@@ -51,34 +55,42 @@ export async function handleStannpWebhook(payload: Payload, store: PostedStore):
       continue;
     }
 
-    let updated = null;
-    switch (status) {
-      case "dispatched":
-        updated = await store.transition(letter.id, ["sent"], { status: "dispatched", stannpStatus: status });
-        if (updated && updated.email && senderEmails.enabled) {
-          const values = { name: updated.senderName, recipient: updated.recipientName };
-          await sendEmail({
-            to: updated.email,
-            subject: fill(emailCopy.posted.subject, values),
-            text: emailCopy.posted.body.map((line) => fill(line, values)).join("\n\n"),
-          }).catch((error: unknown) => console.error(`"Posted" email not sent: ${error instanceof Error ? error.message : error}`));
-        }
-        break;
-      case "local_delivery":
-      case "delivered":
-        // Delivery implies dispatch, if that webhook was missed.
-        updated = await store.transition(letter.id, ["sent", "dispatched"], { status: "dispatched", stannpStatus: status });
-        break;
-      case "returned":
-        updated = await store.transition(letter.id, ["sent", "dispatched"], { status: "returned", stannpStatus: status });
-        break;
-      case "cancelled":
-        updated = await store.transition(letter.id, ["sent"], { status: "failed", stannpStatus: status, failureReason: "Cancelled at Stannp" });
-        break;
-      default: // e.g. printing
-        updated = await store.transition(letter.id, ["sent", "dispatched"], { stannpStatus: status });
-    }
-    if (updated) outcome.updated++;
+    if (await applyStannpStatus(store, letter, status)) outcome.updated++;
   }
   return outcome;
+}
+
+/**
+ * Moves a letter on from a Stannp status. Shared by the webhook and by the status
+ * check in lib/posted/statusPoll.ts. Returns true if the letter changed.
+ */
+export async function applyStannpStatus(store: PostedStore, letter: Letter, status: string): Promise<boolean> {
+  let updated = null;
+  switch (status) {
+    case "dispatched":
+      updated = await store.transition(letter.id, ["sent"], { status: "dispatched", stannpStatus: status });
+      if (updated && updated.email && senderEmails.enabled) {
+        const values = { name: updated.senderName, recipient: updated.recipientName };
+        await sendEmail({
+          to: updated.email,
+          subject: fill(emailCopy.posted.subject, values),
+          text: emailCopy.posted.body.map((line) => fill(line, values)).join("\n\n"),
+        }).catch((error: unknown) => console.error(`"Posted" email not sent: ${error instanceof Error ? error.message : error}`));
+      }
+      break;
+    case "local_delivery":
+    case "delivered":
+      // Delivery implies dispatch, if that webhook was missed.
+      updated = await store.transition(letter.id, ["sent", "dispatched"], { status: "dispatched", stannpStatus: status });
+      break;
+    case "returned":
+      updated = await store.transition(letter.id, ["sent", "dispatched"], { status: "returned", stannpStatus: status });
+      break;
+    case "cancelled":
+      updated = await store.transition(letter.id, ["sent"], { status: "failed", stannpStatus: status, failureReason: "Cancelled at Stannp" });
+      break;
+    default: // e.g. printing
+      updated = await store.transition(letter.id, ["sent", "dispatched"], { stannpStatus: status });
+  }
+  return updated !== null;
 }

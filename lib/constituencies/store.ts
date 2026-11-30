@@ -51,6 +51,16 @@ async function findOne(column: "slug" | "ons_code", value: string): Promise<Cons
   return data ? fromRow(data) : null;
 }
 
+/** Every constituency in the snapshot (650). */
+export async function listConstituencies(): Promise<Constituency[]> {
+  const supabase = getSupabase();
+  if (!supabase) return local;
+  const { data, error } = await supabase.from("constituencies").select("*").returns<Row[]>();
+  if (error) throw new Error(`Listing constituencies failed: ${error.message}`);
+  // Until the first daily refresh fills the table, use the copy held in the code.
+  return data && data.length > 0 ? data.map(fromRow) : local;
+}
+
 export function getConstituencyBySlug(slug: string): Promise<Constituency | null> {
   return findOne("slug", slug);
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { sectors, findSector } from "@/content/sectors";
 import { requireAdmin } from "@/lib/admin/auth";
+import { REGIONS, matchingOnsCodes, partyFor, partyOptions, regionFor } from "@/lib/admin/letterFilters";
+import { listConstituencies } from "@/lib/constituencies/store";
 import { flagLabels, type Flag } from "@/lib/moderation";
 import { getPostedStore } from "@/lib/posted/store";
 import type { LetterFilter, LetterStatus, RecipientType } from "@/lib/posted/types";
@@ -33,7 +35,14 @@ export default async function LettersPage({ searchParams }: PageProps<"/admin">)
   const status = STATUSES.includes(pick("status") as LetterStatus) ? (pick("status") as LetterStatus) : undefined;
   const recipientType = ["mp", "minister"].includes(pick("recipient") ?? "") ? (pick("recipient") as RecipientType) : undefined;
   const sector = findSector(pick("sector") ?? "")?.slug;
-  const filter: LetterFilter = { status, recipientType, sector };
+
+  const constituencies = await listConstituencies();
+  const parties = partyOptions(constituencies);
+  const region = (REGIONS as readonly string[]).includes(pick("region") ?? "") ? pick("region") : undefined;
+  const party = parties.includes(pick("party") ?? "") ? pick("party") : undefined;
+  const byCode = new Map(constituencies.map((c) => [c.onsCode, c]));
+
+  const filter: LetterFilter = { status, recipientType, sector, onsCodes: matchingOnsCodes(constituencies, { region, party }) };
   const letters = await getPostedStore().listLetters(filter);
   const approvable = letters.filter((l) => l.status === "awaiting_approval");
 
@@ -67,6 +76,28 @@ export default async function LettersPage({ searchParams }: PageProps<"/admin">)
             {sectors.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {s.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Region
+          <select name="region" defaultValue={region ?? ""}>
+            <option value="">All</option>
+            {REGIONS.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          MP’s party
+          <select name="party" defaultValue={party ?? ""}>
+            <option value="">All</option>
+            {parties.map((p) => (
+              <option key={p} value={p}>
+                {p}
               </option>
             ))}
           </select>
@@ -118,7 +149,15 @@ export default async function LettersPage({ searchParams }: PageProps<"/admin">)
                       {l.businessName}
                     </td>
                     <td>{findSector(l.sector)?.name ?? l.sector}</td>
-                    <td>{l.constituencyName}</td>
+                    <td>
+                      {l.constituencyName}
+                      <br />
+                      <span className={styles.meta}>
+                        {[regionFor(l.onsCode), byCode.has(l.onsCode) ? partyFor(byCode.get(l.onsCode)!) : undefined]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    </td>
                     <td className={styles.flag}>{l.flags.map((f) => flagLabels[f as Flag] ?? f).join(", ")}</td>
                     <td>
                       <Link href={`/admin/letters/${l.id}`}>Open</Link>

@@ -94,4 +94,10 @@ export type AuditEntry = {
   createdAt: string;
 };
 
-export type LetterFilter = { status?: LetterStatus; recipientType?: RecipientType; sector?: string };
+export type LetterFilter = {
+  status?: LetterStatus;
+  recipientType?: RecipientType;
+  sector?: string;
+  /** Only letters from these constituencies (used by the region and party filters). */
+  onsCodes?: string[];
+};

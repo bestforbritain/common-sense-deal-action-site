@@ -126,8 +126,15 @@ export function createMemoryStore(memory: Memory = { letters: new Map(), pdfs: n
       return pdf;
     },
     async listLetters(filter, limit = 200) {
+      const codes = filter.onsCodes && new Set(filter.onsCodes);
       return [...memory.letters.values()]
-        .filter((l) => (!filter.status || l.status === filter.status) && (!filter.recipientType || l.recipientType === filter.recipientType) && (!filter.sector || l.sector === filter.sector))
+        .filter(
+          (l) =>
+            (!filter.status || l.status === filter.status) &&
+            (!filter.recipientType || l.recipientType === filter.recipientType) &&
+            (!filter.sector || l.sector === filter.sector) &&
+            (!codes || codes.has(l.onsCode)),
+        )
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .slice(0, limit)
         .map((l) => ({ ...l }));
@@ -239,10 +246,12 @@ function createSupabaseStore(db: SupabaseClient): PostedStore {
       return new Uint8Array(await data.arrayBuffer());
     },
     async listLetters(filter, limit = 200) {
+      if (filter.onsCodes?.length === 0) return [];
       let q = db.from("letters").select().order("created_at", { ascending: false }).limit(limit);
       if (filter.status) q = q.eq("status", filter.status);
       if (filter.recipientType) q = q.eq("recipient_type", filter.recipientType);
       if (filter.sector) q = q.eq("sector", filter.sector);
+      if (filter.onsCodes) q = q.in("ons_code", filter.onsCodes);
       return (check(await q, "Listing letters") ?? []).map((r) => fromRow<Letter>(r));
     },
     async allLetters() {

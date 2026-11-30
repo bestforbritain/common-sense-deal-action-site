@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "snapshot": "tsx scripts/snapshot.mts",
-    "stannp:proof": "tsx scripts/stannp-proof.mts"
+    "stannp:proof": "tsx scripts/stannp-proof.mts",
+    "regions": "tsx scripts/regions.mts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

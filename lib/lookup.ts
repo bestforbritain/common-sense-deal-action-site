@@ -7,8 +7,9 @@
  * - terminated: 404, then 200 from /terminated_postcodes
  * - invalid or non-geographic (e.g. BX): 404
  *
- * The site covers Great Britain only (decision 26 November 2026), so Northern Ireland
- * is "not covered" alongside the Channel Islands and Isle of Man.
+ * The site covers the whole UK, Northern Ireland included (decision 30 November 2026;
+ * it was Great Britain only before). The Channel Islands and Isle of Man have no MP, so
+ * they're "not covered".
  *
  * Never log or return the postcode itself.
  */
@@ -16,7 +17,7 @@ import { compactPostcode, isPostcodeFormat } from "@/lib/postcode";
 import type { Constituency } from "@/lib/constituencies/types";
 
 export const POSTCODES_IO = "https://api.postcodes.io";
-const COVERED_COUNTRIES = new Set(["England", "Scotland", "Wales"]);
+const COVERED_COUNTRIES = new Set(["England", "Scotland", "Wales", "Northern Ireland"]);
 
 export type LookupResult =
   | { kind: "ok"; constituency: { slug: string; name: string } }
@@ -73,7 +74,6 @@ export async function lookupPostcode(input: string, deps: LookupDeps): Promise<L
 
     const constituency = await deps.getConstituencyByCode(code);
     if (!constituency) return { kind: "unavailable" };
-    if (constituency.nation === "northern-ireland") return { kind: "not-covered" };
 
     return { kind: "ok", constituency: { slug: constituency.slug, name: constituency.name } };
   } catch {

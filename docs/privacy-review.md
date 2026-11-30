@@ -41,4 +41,4 @@ Reviewed 26 November 2026 against the brief (section 12). Best for Britain is th
 4. **Privacy notice:** Best for Britain's notice needs to cover this site: the purposes, Stannp as a processor, the retention period, and that letters are posted in the sender's name. Link it in the footer.
 5. **Rejected letters:** should the sender be told? (The brief leaves this open.) At the moment they aren't.
 6. **Data subject requests:** there's no admin tool yet. To find or delete someone's data, search `letters.email` and `marketing_optins.email` in Supabase. A small admin search could be added if requests are expected.
-7. **Northern Ireland:** the site refuses NI postcodes (Great Britain only), so no NI data is collected.
+7. **Northern Ireland:** included since 30 November 2026, so the site covers the whole UK. Postcodes in the Channel Islands and Isle of Man are refused, as they have no MP.

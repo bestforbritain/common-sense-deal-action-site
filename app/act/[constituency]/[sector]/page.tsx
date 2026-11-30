@@ -19,9 +19,7 @@ async function getConstituency(slug: string) {
   "use cache";
   cacheTag("constituencies");
   cacheLife("days");
-  const constituency = await getConstituencyBySlug(slug);
-  // Great Britain only (decision 26 November 2026).
-  return constituency && constituency.nation !== "northern-ireland" ? constituency : null;
+  return getConstituencyBySlug(slug);
 }
 
 // Blocking rather than streaming, so unknown slugs return a real 404 status instead of

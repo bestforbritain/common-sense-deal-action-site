@@ -4,7 +4,7 @@
 
 1. **Letter salutation:** "Dear {nameAddressAs}" where it is set, otherwise "Dear {nameDisplayAs}". Never built from the gender field.
 2. **Panel figures:** the £92bn is presented as a long-run figure. Proposed line (awaiting approval): "EU membership could deliver at least £92bn in economic growth in the long run, and £43bn in additional exports each and every year." This differs from the live site.
-3. **Great Britain only:** Northern Ireland is out of scope. BT postcodes get a "not covered" message, the same way the Channel Islands and Isle of Man do. The NI wording TODO is dropped.
+3. **Whole UK (changed 30 November 2026):** first decided as Great Britain only; Northern Ireland was added back on 30 November. The Channel Islands and Isle of Man still get a "not covered" message. The NI wording question (open question 3 below) is open again.
 4. **Arts, culture and events:** the opening reads "a business in the creative industry" instead of "a {sectorNoun} business". This is a sector-level override; the rest of the letter stays word for word.
 5. **Stannp design guide:** later.
 6. **Mobile screenshots:** captured in the built-in browser at 375px (`home-mobile.jpg`, `for-businesses-mobile.jpg`).

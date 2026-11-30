@@ -30,7 +30,7 @@ export const copy = {
       sectorLabel: "Sector",
       sectorPlaceholder: "Choose your sector",
       postcodeLabel: "Business postcode",
-      postcodeHint: "The postcode of your business premises in England, Scotland or Wales.",
+      postcodeHint: "The postcode of your business premises in the UK.",
       submit: "Find my MP",
       submitting: "Finding your MP…",
       errors: {
@@ -75,7 +75,7 @@ export const copy = {
   lookup: {
     notRecognised: "We don’t recognise that postcode. Check it’s the postcode of your business premises, not a PO Box.",
     retired: "That postcode was retired in {year}. Enter your business’s current postcode.",
-    notCovered: "This tool covers businesses in England, Scotland and Wales only, so we can’t find an MP for that postcode.",
+    notCovered: "This tool covers businesses in the UK only, so we can’t find an MP for that postcode.",
     unavailable: "We can’t look up postcodes at the moment. Try again in a minute.",
     rateLimited: "You’ve looked up a lot of postcodes in a short time. Wait a few minutes, then try again.",
     retry: "Try again",

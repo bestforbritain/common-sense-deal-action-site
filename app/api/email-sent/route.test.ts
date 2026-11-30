@@ -47,7 +47,6 @@ describe("POST /api/email-sent", () => {
   it.each([
     [{ constituencySlug: "manchester-central", sectorSlug: "not-a-sector" }],
     [{ constituencySlug: "nowhere", sectorSlug: "retail" }],
-    [{ constituencySlug: "belfast-north", sectorSlug: "retail" }],
   ])("rejects bad or out-of-scope input %j", async (body) => {
     expect((await post(body)).status).toBe(400);
   });

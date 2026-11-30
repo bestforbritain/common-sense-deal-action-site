@@ -19,6 +19,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] **Sector-to-ONS mapping** (`content/sectors.ts`)
 - [ ] **Flagged words list** (`content/moderation.ts`)
 - [ ] **Retention period** (`content/privacy.ts`)
+- [ ] **Northern Ireland letter wording:** NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
 - [ ] **Letter wording sign-off:** `inputs/letters.md` is a draft. Its fact-check table lists nine claims still needing a source.
 - [ ] **Postage class**, e.g. first class (`lib/stannp.ts` → `addons`)
 - [ ] **Subdomain**

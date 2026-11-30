@@ -63,7 +63,7 @@ describe("previewLetter", () => {
   });
 
   it("refuses a recipient that isn't available", async () => {
-    expect(await previewLetter(input({ constituencySlug: "belfast-north" }))).toEqual({ ok: false, error: "bad-request" });
+    expect(await previewLetter(input({ constituencySlug: "nowhere" }))).toEqual({ ok: false, error: "bad-request" });
   });
 });
 

@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   const sector = typeof body.sectorSlug === "string" ? findSector(body.sectorSlug) : undefined;
   const constituency =
     typeof body.constituencySlug === "string" ? await getConstituencyBySlug(body.constituencySlug) : null;
-  if (!sector || !constituency || constituency.nation === "northern-ireland") {
+  if (!sector || !constituency) {
     return Response.json({ ok: false, error: "bad-request" }, { status: 400 });
   }
 

@@ -78,7 +78,7 @@ export function ministerRecipient(): StannpRecipient {
 async function resolve(input: Pick<PostedInput, "constituencySlug" | "sectorSlug" | "recipientType">): Promise<Resolved | null> {
   if (!findSector(input.sectorSlug)) return null;
   const constituency = await getConstituencyBySlug(input.constituencySlug);
-  if (!constituency || constituency.nation === "northern-ireland") return null;
+  if (!constituency) return null;
 
   if (input.recipientType === "minister") {
     return { constituency, recipientKey: "minister", recipientName: minister.name, recipientAddress: ministerRecipient() };

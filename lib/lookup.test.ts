@@ -36,6 +36,8 @@ const manchesterCentral: Constituency = {
   refreshedAt: "2026-11-26T00:00:00.000Z",
 };
 
+const belfastNorth: Constituency = { ...manchesterCentral, onsCode: "N05000002", name: "Belfast North", slug: "belfast-north", nation: "northern-ireland" };
+
 function deps(overrides: Partial<LookupDeps> = {}): LookupDeps & { fetch: ReturnType<typeof vi.fn> } {
   const fetchMock = vi.fn(async (url: string) => {
     const path = new URL(url).pathname;
@@ -45,7 +47,7 @@ function deps(overrides: Partial<LookupDeps> = {}): LookupDeps & { fetch: Return
   });
   return {
     fetch: fetchMock as unknown as typeof fetch & ReturnType<typeof vi.fn>,
-    getConstituencyByCode: async (code) => (code === "E14001352" ? manchesterCentral : null),
+    getConstituencyByCode: async (code) => (code === "E14001352" ? manchesterCentral : code === "N05000002" ? belfastNorth : null),
     ...overrides,
   } as LookupDeps & { fetch: ReturnType<typeof vi.fn> };
 }
@@ -58,8 +60,14 @@ describe("lookupPostcode", () => {
     });
   });
 
+  it("finds Northern Ireland constituencies", async () => {
+    expect(await lookupPostcode("BT1 1AA", deps())).toEqual({
+      kind: "ok",
+      constituency: { slug: "belfast-north", name: "Belfast North" },
+    });
+  });
+
   it.each([
-    ["Northern Ireland", "BT1 1AA"],
     ["Channel Islands", "GY1 1AA"],
     ["Isle of Man", "IM1 3PW"],
   ])("treats %s as not covered", async (_place, postcode) => {

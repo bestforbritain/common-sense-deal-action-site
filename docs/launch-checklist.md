@@ -33,7 +33,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
   - [x] `ADMIN_EMAILS`
   - [x] `RATE_LIMIT_SALT` and `CRON_SECRET`
 - [x] **Cloudflare Turnstile** widget, with keys in Vercel for Production (§5). Add the subdomain to its hostnames when chosen.
-- [ ] **Stannp:** API key in Vercel. `STANNP_LIVE` **not set** yet (§6).
+- [x] **Stannp:** API key in Vercel (Production and Preview, Sensitive). `STANNP_LIVE` **not set** yet (§6).
 - [x] **Stannp status updates:** our Stannp account has no webhooks, so since 30 November 2026 an hourly cron (`/api/cron/stannp-status`, `lib/posted/statusPoll.ts`) asks Stannp for the status of each sent letter. Nothing to set up beyond the API key. The webhook route stays in the code, unused; if webhooks become available, point one at `https://{site}/api/webhooks/stannp` (`STANNP_WEBHOOK_SECRET` is already in Vercel for Production).
 - [ ] **Stannp return address:** confirm how undelivered letters are returned (it isn't documented for letters)
 - [ ] **Transactional email provider (optional for launch):** since 30 November 2026, posted letters skip email confirmation and go straight to staff approval (`senderEmails.enabled = false` in `content/postedLetter.ts`). Staff approve every letter, and nobody checks the sender owns the email address they gave. To bring confirmation back: choose a provider (UK or EU data handling), verify the sending domain, wire it into `lib/mailer.ts`, then set `senderEmails.enabled` to `true`.
@@ -46,7 +46,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [x] Run the MP refresh cron once and check `constituencies` has 650 rows
 - [ ] Email your MP, end to end, on a phone and on a desktop
 - [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin
-- [ ] `npm run stannp:proof`: check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.
+- [x] `npm run stannp:proof` (30 November 2026: both proofs fine, indicative cost £0.82 each): check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.
 - [ ] Reject a letter; try sending a second letter to the same recipient from the same email (it should be refused)
 - [ ] Set a daily cap of 1, approve two letters, and check the second waits
 - [ ] Download each CSV export and check it in a spreadsheet

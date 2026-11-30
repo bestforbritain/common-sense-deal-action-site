@@ -45,9 +45,9 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 
 - [x] Run the MP refresh cron once and check `constituencies` has 650 rows
 - [x] **Run migration 0005** (`supabase/migrations/0005_print_email_and_edits.sql`) in the Supabase SQL editor **before** deploying the review tools
-- [ ] Review letters one by one in Admin (**Review letters one by one**): spelling suggestions, save corrections, approve or reject and next
+- [x] Review letters one by one in Admin (**Review letters one by one**): spelling suggestions, save corrections, approve or reject and next
 - [ ] Email your MP, end to end, on a phone and on a desktop
-- [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin
+- [x] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin (30 November 2026, live site: MP letter from Manchester, Minister letter from Belfast with the NI paragraph; two rows from “TEST Claude end-to-end” remain in the data)
 - [x] **Posted letter design** (30 November 2026): letterhead with date top right, Source Serif, optional printed email, left edge lined up with Stannp's address; live
 - [x] **Subject line wording** on posted letters: “EU membership and my business” (approved 30 November 2026; `letterSubject` in `content/postedLetter.ts`)
 - [x] `npm run stannp:proof` (30 November 2026, after the redesign: Stannp's address and barcode sit clear of the sender block, date and letter; £0.82 each. Earlier proofs in phase4/stannp-proofs/before-redesign/): check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.

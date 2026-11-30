@@ -46,6 +46,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [x] Run the MP refresh cron once and check `constituencies` has 650 rows
 - [ ] Email your MP, end to end, on a phone and on a desktop
 - [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin
+- [x] **Posted letter design** (30 November 2026): letterhead with date top right, Source Serif, optional printed email, left edge lined up with Stannp's address; live
 - [x] **Subject line wording** on posted letters: “EU membership and my business” (approved 30 November 2026; `letterSubject` in `content/postedLetter.ts`)
 - [x] `npm run stannp:proof` (30 November 2026, after the redesign: Stannp's address and barcode sit clear of the sender block, date and letter; £0.82 each. Earlier proofs in phase4/stannp-proofs/before-redesign/): check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.
 - [ ] Reject a letter; try sending a second letter to the same recipient from the same email (it should be refused)

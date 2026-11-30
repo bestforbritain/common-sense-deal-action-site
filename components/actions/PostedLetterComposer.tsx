@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { copy, fill } from "@/content/copy";
 import { personalParagraphPrompt } from "@/content/letters";
 import { minister } from "@/content/minister";
-import { postedCopy } from "@/content/postedLetter";
+import { postedCopy, senderEmails } from "@/content/postedLetter";
 import type { Sector } from "@/content/sectors";
 import type { Constituency } from "@/lib/constituencies/types";
 import type { VerifiedPostcode } from "@/lib/client/lookup";
@@ -158,10 +158,20 @@ export function PostedLetterComposer({
   }
 
   if (done) {
+    const recipientName = recipient === "mp" && mp ? mp.displayName : minister.name;
     return (
       <div className={styles.sent} role="status">
-        <h4 className={styles.stepHeading}>{text.checkEmailHeading}</h4>
-        <p>{fill(text.checkEmail, { email })}</p>
+        {senderEmails.enabled ? (
+          <>
+            <h4 className={styles.stepHeading}>{text.checkEmailHeading}</h4>
+            <p>{fill(text.checkEmail, { email })}</p>
+          </>
+        ) : (
+          <>
+            <h4 className={styles.stepHeading}>{text.receivedHeading}</h4>
+            <p>{fill(text.received, { recipient: recipientName })}</p>
+          </>
+        )}
       </div>
     );
   }
@@ -199,7 +209,7 @@ export function PostedLetterComposer({
         error={errors.businessAddress}
        
       />
-      <TextField id="posted-email" label={text.fields.email} hint={text.fields.emailHint} type="email" autoComplete="email" value={email} onChange={setEmail} error={errors.email} />
+      <TextField id="posted-email" label={text.fields.email} hint={senderEmails.enabled ? text.fields.emailHint : text.fields.emailHintNoConfirm} type="email" autoComplete="email" value={email} onChange={setEmail} error={errors.email} />
       <TextField
         id="posted-personal"
         label={personalParagraphPrompt.label}

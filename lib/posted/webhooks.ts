@@ -13,7 +13,7 @@
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { fill } from "@/content/copy";
-import { emailCopy } from "@/content/postedLetter";
+import { emailCopy, senderEmails } from "@/content/postedLetter";
 import { sendEmail } from "@/lib/mailer";
 import type { PostedStore } from "./store";
 
@@ -55,7 +55,7 @@ export async function handleStannpWebhook(payload: Payload, store: PostedStore):
     switch (status) {
       case "dispatched":
         updated = await store.transition(letter.id, ["sent"], { status: "dispatched", stannpStatus: status });
-        if (updated && updated.email) {
+        if (updated && updated.email && senderEmails.enabled) {
           const values = { name: updated.senderName, recipient: updated.recipientName };
           await sendEmail({
             to: updated.email,

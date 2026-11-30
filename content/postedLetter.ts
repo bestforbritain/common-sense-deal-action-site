@@ -9,6 +9,17 @@ export const letterFooter = {
   text: "Sent via commonsensedeal.com, a Best for Britain campaign",
 };
 
+/**
+ * Emails to the sender: the confirmation link, "we've received it" and "it's been posted".
+ *
+ * Off (decision 30 November 2026) until a transactional email provider is set up
+ * (lib/mailer.ts). While off, submitted letters go straight to the admin approval queue
+ * without the sender confirming their email address, so staff approve every letter
+ * (auto-send doesn't apply) and nobody checks the sender is who they say they are.
+ * Switch on once the provider works to bring back confirmation by email.
+ */
+export const senderEmails = { enabled: false };
+
 export const postedCopy = {
   needsPostcode: "Confirm your business postcode above to write your letter.",
   recipientHeading: "Who do you want to write to?",
@@ -25,6 +36,8 @@ export const postedCopy = {
     businessAddressHint: "We print this on the letter so the recipient can reply. We’ve added your postcode.",
     email: "Your email address",
     emailHint: "We’ll email you a link to confirm your letter. We won’t print it on the letter.",
+    // Used while sender emails are off.
+    emailHintNoConfirm: "So we can contact you about your letter if we need to. We won’t print it on the letter.",
   },
   letterHeading: "Your letter",
   letterHint: "You can change any of the wording. Your letter must fit on one side of A4.",
@@ -52,6 +65,9 @@ export const postedCopy = {
   // Page shown after submitting.
   checkEmailHeading: "Check your email",
   checkEmail: "We’ve sent a link to {email}. Click it within 48 hours to confirm your letter. We won’t post anything until you do.",
+  // Shown instead while sender emails are off.
+  receivedHeading: "Thank you, we’ve received your letter",
+  received: "A member of the Best for Britain team will check your letter to {recipient} before we print and post it.",
 };
 
 /** Confirmation page: /letters/confirm/{token} */

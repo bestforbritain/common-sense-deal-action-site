@@ -42,7 +42,7 @@ let store: PostedStore;
 const fakePost = vi.fn(async (i: PostLetterInput): Promise<PostLetterResult> => ({ test: !i.livePostingSetting, stannpId: 0, costPence: 81, pdfUrl: "https://example.test/proof.pdf", status: "test" }));
 
 async function submitted(overrides: Partial<PostedInput> = {}) {
-  const result = await submitLetter({ ...input(overrides), previewSha256: sha }, { origin: "http://localhost:3000", store });
+  const result = await submitLetter({ ...input(overrides), previewSha256: sha }, { origin: "http://localhost:3000", store, senderEmails: true });
   if (!result.ok) throw new Error(result.error);
   const token = (vi.mocked(sendEmail).mock.calls.at(-1)![0].text.match(/confirm\/([\w-]+)/) ?? [])[1];
   return { id: result.letterId, token };
@@ -80,33 +80,49 @@ describe("submitLetter", () => {
   });
 
   it("refuses if the letter changed since the preview", async () => {
-    const result = await submitLetter({ ...input({ letterText: letterText + " Extra." }), previewSha256: sha }, { origin: "", store });
+    const result = await submitLetter({ ...input({ letterText: letterText + " Extra." }), previewSha256: sha }, { origin: "", store, senderEmails: true });
     expect(result).toEqual({ ok: false, error: "preview-changed" });
   });
 
   it("lists missing fields", async () => {
-    const result = await submitLetter({ ...input({ senderName: " ", email: "nope" }), previewSha256: sha }, { origin: "", store });
+    const result = await submitLetter({ ...input({ senderName: " ", email: "nope" }), previewSha256: sha }, { origin: "", store, senderEmails: true });
     expect(result).toEqual({ ok: false, error: "fields", fields: ["senderName", "email"] });
   });
 
   it("allows one letter per email address per recipient", async () => {
     await submitted();
-    const again = await submitLetter({ ...input({ email: "SAM@example.com" }), previewSha256: sha }, { origin: "", store });
+    const again = await submitLetter({ ...input({ email: "SAM@example.com" }), previewSha256: sha }, { origin: "", store, senderEmails: true });
     expect(again).toEqual({ ok: false, error: "duplicate" });
     // The Minister is a different recipient.
     const ministerText = letterText.replace("Dear Lucy Powell", "Dear Minister");
     const rendered = await renderLetterPdf(ministerText);
-    const toMinister = await submitLetter({ ...input({ recipientType: "minister", letterText: ministerText }), previewSha256: rendered.ok ? rendered.sha256 : "" }, { origin: "", store });
+    const toMinister = await submitLetter({ ...input({ recipientType: "minister", letterText: ministerText }), previewSha256: rendered.ok ? rendered.sha256 : "" }, { origin: "", store, senderEmails: true });
     expect(toMinister.ok).toBe(true);
+  });
+});
+
+describe("with sender emails off (no email provider yet)", () => {
+  it("puts the letter straight into the approval queue and sends no email", async () => {
+    await store.saveSettings({ totalBudgetPence: 10_000, autoSend: true }, "staff");
+    const result = await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: false });
+    expect(result.ok).toBe(true);
+    // Never auto-sent, even with auto-send on, because nobody has confirmed the sender.
+    expect((await store.getLetter(result.ok ? result.letterId : ""))!.status).toBe("awaiting_approval");
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("still allows only one letter per email address per recipient", async () => {
+    await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: false });
+    expect(await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: false })).toEqual({ ok: false, error: "duplicate" });
   });
 });
 
 describe("when the confirmation email fails", () => {
   it("sets the letter aside so the sender can try again", async () => {
     vi.mocked(sendEmail).mockRejectedValueOnce(new Error("provider down"));
-    await expect(submitLetter({ ...input(), previewSha256: sha }, { origin: "", store })).rejects.toThrow("provider down");
+    await expect(submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: true })).rejects.toThrow("provider down");
     expect((await store.listLetters({}))[0]).toMatchObject({ status: "expired", failureReason: "Confirmation email could not be sent" });
-    expect((await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store })).ok).toBe(true);
+    expect((await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: true })).ok).toBe(true);
   });
 });
 

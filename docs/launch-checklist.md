@@ -8,7 +8,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 
 - [x] **Home page:** headline, intro line, heading above the copy, page title and description (`content/copy.ts`)
 - [ ] **Panel figures:** wording with "in the long run" (`content/copy.ts`)
-- [ ] **Footer:** links and contact link (`content/copy.ts`)
+- [ ] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)
 - [ ] **Edge-case copy:** lookup errors, Speaker, vacant seat, no email, no postal address (`content/copy.ts`)
 - [ ] **Email flow copy and opt-in wording** (`content/copy.ts`). Bump the opt-in `version` if the wording changes.
 - [ ] **BCC address** for emails to MPs, or none (`components/actions/EmailComposer.tsx`)
@@ -26,26 +26,26 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 
 ## 2. Accounts and keys (owners of each account)
 
-- [ ] **Vercel:** Deployment Protection on for all deployments (`docs/hosting-setup.md` §1)
-- [ ] **Supabase:** project in London, four migrations run in order (0001 to 0004), redirect URLs set (§2)
-- [ ] **Vercel environment variables** (§3):
-  - [ ] Supabase keys: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`
-  - [ ] `ADMIN_EMAILS`
-  - [ ] `RATE_LIMIT_SALT` and `CRON_SECRET`
-- [ ] **Cloudflare Turnstile** widget, with keys in Vercel (§5)
+- [x] **Vercel:** Deployment Protection on for all deployments (`docs/hosting-setup.md` §1)
+- [x] **Supabase:** project in London, four migrations run in order (0001 to 0004), redirect URLs set (§2)
+- [x] **Vercel environment variables** (§3):
+  - [x] Supabase keys: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`
+  - [x] `ADMIN_EMAILS`
+  - [x] `RATE_LIMIT_SALT` and `CRON_SECRET`
+- [x] **Cloudflare Turnstile** widget, with keys in Vercel for Production (§5). Add the subdomain to its hostnames when chosen.
 - [ ] **Stannp:** API key in Vercel. `STANNP_LIVE` **not set** yet (§6).
 - [ ] **Stannp webhook:** in Stannp's settings, create a webhook to `https://{site}/api/webhooks/stannp` for `mailpiece_status`, with a secret. Put the same secret in Vercel as `STANNP_WEBHOOK_SECRET`.
 - [ ] **Stannp return address:** confirm how undelivered letters are returned (it isn't documented for letters)
-- [ ] **Transactional email provider:** choose one (with UK or EU data handling), verify the sending domain, then wire it into `lib/mailer.ts`. **Posted letters can't go live without this**, because people can't confirm them.
-- [ ] **DPAs:** Supabase, Vercel, Stannp, Cloudflare, email provider
+- [ ] **Transactional email provider (optional for launch):** since 30 November 2026, posted letters skip email confirmation and go straight to staff approval (`senderEmails.enabled = false` in `content/postedLetter.ts`). Staff approve every letter, and nobody checks the sender owns the email address they gave. To bring confirmation back: choose a provider (UK or EU data handling), verify the sending domain, wire it into `lib/mailer.ts`, then set `senderEmails.enabled` to `true`.
+- [ ] **DPAs:** Supabase, Vercel, Stannp, Cloudflare (and the email provider, if one is added)
 - [ ] **Privacy notice:** updated, and linked in the footer
 - [ ] **Custom domain** added in Vercel
 
 ## 3. Checks on the preview deployment
 
-- [ ] Run the MP refresh cron once and check `constituencies` has 650 rows
+- [x] Run the MP refresh cron once and check `constituencies` has 650 rows
 - [ ] Email your MP, end to end, on a phone and on a desktop
-- [ ] Posted letter, end to end, for **both** recipients: preview → confirm by email → approve in admin → Stannp **test mode** → sample PDF linked in admin
+- [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin
 - [ ] `npm run stannp:proof`: check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.
 - [ ] Reject a letter; try sending a second letter to the same recipient from the same email (it should be refused)
 - [ ] Set a daily cap of 1, approve two letters, and check the second waits

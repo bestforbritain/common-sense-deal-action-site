@@ -6,7 +6,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import { fill } from "@/content/copy";
-import { emailCopy } from "@/content/postedLetter";
+import { emailCopy, senderEmails } from "@/content/postedLetter";
 import { minister } from "@/content/minister";
 import { findSector } from "@/content/sectors";
 import { getConstituencyBySlug } from "@/lib/constituencies/store";
@@ -121,8 +121,9 @@ const hashToken = (token: string) => createHash("sha256").update(token).digest("
 
 export async function submitLetter(
   input: PostedInput & { previewSha256: string },
-  options: { origin: string; store?: PostedStore; now?: Date },
+  options: { origin: string; store?: PostedStore; now?: Date; senderEmails?: boolean },
 ): Promise<SubmitResult> {
+  const emailsOn = options.senderEmails ?? senderEmails.enabled;
   const store = options.store ?? getPostedStore();
   const resolved = await resolve(input);
   if (!resolved) return { ok: false, error: "bad-request" };
@@ -163,6 +164,13 @@ export async function submitLetter(
   } catch (error) {
     if (error instanceof DuplicateLetterError) return { ok: false, error: "duplicate" };
     throw error;
+  }
+
+  if (!emailsOn) {
+    // No email confirmation: straight to staff approval. Never auto-sent, as the sender
+    // hasn't been checked.
+    await store.transition(letter.id, ["awaiting_confirmation"], { status: "awaiting_approval" });
+    return { ok: true, letterId: letter.id };
   }
 
   const values = { name: letter.senderName, recipient: letter.recipientName, link: `${options.origin}/letters/confirm/${token}` };

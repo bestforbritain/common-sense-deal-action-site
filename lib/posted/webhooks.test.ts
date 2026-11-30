@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/mailer", () => ({ sendEmail: vi.fn(async () => {}) }));
 
 import { sendEmail } from "@/lib/mailer";
+import { senderEmails } from "@/content/postedLetter";
 import { createMemoryStore, type PostedStore } from "./store";
 import type { NewLetter } from "./types";
 import { handleStannpWebhook, verifyStannpSignature } from "./webhooks";
@@ -56,10 +57,21 @@ describe("verifyStannpSignature", () => {
 });
 
 describe("handleStannpWebhook", () => {
-  it("marks a letter dispatched and emails the sender", async () => {
-    expect(await handleStannpWebhook(piece("dispatched"), store)).toMatchObject({ updated: 1 });
+  it("marks a letter dispatched and, with sender emails on, emails the sender", async () => {
+    senderEmails.enabled = true;
+    try {
+      expect(await handleStannpWebhook(piece("dispatched"), store)).toMatchObject({ updated: 1 });
+    } finally {
+      senderEmails.enabled = false;
+    }
     expect((await store.getLetter(id))!.status).toBe("dispatched");
     expect(vi.mocked(sendEmail).mock.calls[0][0]).toMatchObject({ to: "sam@example.com", subject: expect.stringContaining("posted") });
+  });
+
+  it("sends no email on dispatch while sender emails are off", async () => {
+    expect(await handleStannpWebhook(piece("dispatched"), store)).toMatchObject({ updated: 1 });
+    expect((await store.getLetter(id))!.status).toBe("dispatched");
+    expect(sendEmail).not.toHaveBeenCalled();
   });
 
   it("marks a letter returned", async () => {

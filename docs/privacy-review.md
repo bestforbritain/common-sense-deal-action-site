@@ -10,7 +10,7 @@ Reviewed 26 November 2026 against the brief (section 12). Best for Britain is th
 | Email your MP | Name, role, business, address, optional paragraph | **No.** Everything stays in the browser. | The sender's own email app, or Gmail or Outlook if they choose those buttons (see open question 1). |
 | "I've sent it" | Sector, constituency, time | Yes (`email_sends`) | Nobody |
 | Marketing opt-in (both actions) | Email address, time, exact wording and its version | Yes (`marketing_optins`), only if the box is ticked | Nobody (exported by staff as CSV) |
-| Posted letter | Name, role, business name and address, email, letter text, PDF | Yes (`letters` table and private `letters` bucket), until the retention period ends | **Stannp** (letter PDF and the recipient's address); **email provider** (sender's email and name, for confirmation emails) |
+| Posted letter | Name, role, business name and address, email, letter text, PDF | Yes (`letters` table and private `letters` bucket), until the retention period ends | **Stannp** (letter PDF and the recipient's address). No emails are sent to the sender at the moment (no email provider yet); if one is added, it receives the sender's email and name for confirmation emails. |
 | Rate limiting | IP address | **Only as a salted hash**, kept for a day | Nobody |
 | Bot check | IP address, browser signals | No | **Cloudflare Turnstile** |
 | Admin sign-in | Staff email, session cookie | Supabase Auth | Supabase |
@@ -19,7 +19,7 @@ Reviewed 26 November 2026 against the brief (section 12). Best for Britain is th
 
 - **Database and files:** Supabase, London region (`eu-west-2`, to be chosen when the project is created).
 - **Hosting:** Vercel, with server functions in London (`lhr1`). Vercel's own request logs (IP addresses, URLs) are kept by Vercel. Our URLs contain no personal data: confirmation tokens appear in a URL, but they're random and identify nothing on their own.
-- **Processors needing a data processing agreement:** Supabase, Vercel, Stannp, Cloudflare and the transactional email provider. Most are standard click-through DPAs in each account's settings.
+- **Processors needing a data processing agreement:** Supabase, Vercel, Stannp and Cloudflare, plus a transactional email provider if one is added. Most are standard click-through DPAs in each account's settings.
 
 ## Controls in place
 

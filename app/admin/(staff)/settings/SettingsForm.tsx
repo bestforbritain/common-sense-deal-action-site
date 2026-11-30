@@ -14,7 +14,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       <div className={formStyles.checkbox}>
         <input id="autoSend" name="autoSend" type="checkbox" defaultChecked={settings.autoSend} />
         <label htmlFor="autoSend">
-          <strong>Auto-send.</strong> Confirmed letters skip staff approval and go straight to the posting queue. Needs a total budget cap.
+          <strong>Auto-send.</strong> Confirmed letters skip staff approval and go straight to the posting queue. Needs a total budget cap. Only applies once senders confirm their letters by email (switched off until there’s an email provider), so for now every letter needs approval.
         </label>
       </div>
       <div className={formStyles.checkbox}>

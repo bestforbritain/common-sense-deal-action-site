@@ -37,7 +37,10 @@ export type PostLetterInput = {
   recipient: StannpRecipient;
   /** The admin "Live posting" setting, read from the database by the caller. */
   livePostingSetting: boolean;
-  /** Postage add-on, e.g. "FIRST_CLASS". [TODO JOSHUA: postage class] */
+  /**
+   * Postage add-ons. None: Stannp's standard (second-class) service, as decided by Joshua
+   * on 30 November 2026. "FIRST_CLASS" would upgrade it.
+   */
   addons?: string[];
 };
 

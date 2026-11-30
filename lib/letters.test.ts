@@ -81,6 +81,17 @@ describe("buildLetter", () => {
   });
 });
 
+describe("Northern Ireland paragraph", () => {
+  const options = { sectorSlug: "retail", recipient: "mp" as const, tokens: { mpAddressAs: "Claire Hanna", constituency: "Belfast South and Mid Down", sectorNoun: "retail", senderName: "Sam", role: "Owner", businessName: "Shop", businessAddress: "BT1 1AA" } };
+  it("comes straight after the sector paragraph for NI businesses only", () => {
+    const ni = buildLetter({ ...options, personalParagraph: "Our story.", northernIreland: true }).split("\n\n");
+    const sector = ni.findIndex((p) => p.startsWith("Retailers"));
+    expect(ni[sector + 1]).toContain("Windsor Framework");
+    expect(ni[sector + 2]).toBe("Our story.");
+    expect(buildLetter(options)).not.toContain("Windsor Framework");
+  });
+});
+
 describe("salutationName", () => {
   it("prefers Parliament's address-as name", () => {
     expect(salutationName({ addressAs: "Sir Lindsay", displayName: "Sir Lindsay Hoyle" })).toBe("Sir Lindsay");

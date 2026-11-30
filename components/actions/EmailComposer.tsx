@@ -16,7 +16,7 @@ import styles from "./actions.module.css";
 const text = copy.email;
 const placeholderValues = Object.values(text.placeholders);
 
-// [TODO JOSHUA: BCC address, or none]. Null means no BCC.
+// No BCC (Joshua's decision, 30 November 2026). Set an address here to add one.
 const CAMPAIGN_BCC: string | null = null;
 
 /**
@@ -48,7 +48,7 @@ export function EmailComposer({
   const firstFieldRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
 
   const tokens = letterTokens({ sectorSlug: sector.slug, constituency: constituency.name, mp, sender });
-  const suggestedLetter = buildLetter({ sectorSlug: sector.slug, recipient: "mp", tokens, personalParagraph: personal });
+  const suggestedLetter = buildLetter({ sectorSlug: sector.slug, recipient: "mp", tokens, personalParagraph: personal, northernIreland: constituency.nation === "northern-ireland" });
   const letter = editedLetter ?? suggestedLetter;
   const subject = editedSubject ?? buildSubject(tokens);
   const email = { to: mp.email, subject, body: letter, bcc: CAMPAIGN_BCC };

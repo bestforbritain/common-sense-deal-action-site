@@ -68,3 +68,19 @@ describe("pollStannpStatuses", () => {
     expect(await pollStannpStatuses(store, { getStatus: async () => "printing" })).toEqual({ checked: 2, updated: 0, failed: 0 });
   });
 });
+
+describe("Stannp's tracking status names", () => {
+  it("treats Handed Over and In Transit as dispatched, whatever the spelling", async () => {
+    const a = await add("a", { status: "sent", stannpId: 101, stannpTest: false });
+    const b = await add("b", { status: "sent", stannpId: 102, stannpTest: false });
+    await pollStannpStatuses(store, { getStatus: async (id) => (id === 101 ? "Handed Over" : "in_transit") });
+    expect((await store.getLetter(a))!).toMatchObject({ status: "dispatched", stannpStatus: "handed_over" });
+    expect((await store.getLetter(b))!.status).toBe("dispatched");
+  });
+
+  it("records Producing without moving the letter on", async () => {
+    const a = await add("a", { status: "sent", stannpId: 101, stannpTest: false });
+    await pollStannpStatuses(store, { getStatus: async () => "Producing" });
+    expect((await store.getLetter(a))!).toMatchObject({ status: "sent", stannpStatus: "producing" });
+  });
+});

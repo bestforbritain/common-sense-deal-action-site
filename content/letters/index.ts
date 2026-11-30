@@ -36,4 +36,4 @@ export function lettersFor(sectorSlug: string): SectorLetters {
 }
 
 export type { LetterTemplate, Recipient, SectorLetters } from "./define";
-export { emailSubject, personalParagraphPrompt } from "./shared";
+export { emailSubject, northernIrelandParagraph, personalParagraphPrompt } from "./shared";

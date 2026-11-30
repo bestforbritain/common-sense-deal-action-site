@@ -16,6 +16,16 @@ export const asks = {
   minister: ["Independent modelling by Frontier Economics for Best for Britain found that EU membership could boost the UK economy by at least £92bn and add £43bn a year in exports. That is far more than any trade deal the UK has signed since leaving the EU.", "I urge the government to signal that the UK intends to rejoin the European Union. I would welcome a reply setting out what the government will do."],
 };
 
+/**
+ * Added after the sector paragraph for businesses in Northern Ireland, where the Windsor
+ * Framework already gives goods access to the EU single market. Some sector paragraphs
+ * describe GB-to-EU trade, so this sets out what NI still lacks.
+ * Joshua's steer (30 November 2026): recognise that the Windsor Framework doesn't go far
+ * enough. [TODO JOSHUA: approve this wording]
+ */
+export const northernIrelandParagraph =
+  "Here in Northern Ireland, the Windsor Framework lets us sell goods into the EU single market, but it does not go far enough. Goods coming from Great Britain still face checks and paperwork, services are not covered at all, and we follow many EU rules with little say over them. Only EU membership for the whole UK would remove these barriers for businesses like mine.";
+
 export const signOff: string[] = ["Yours sincerely,", "{senderName}", "{role}, {businessName}", "{businessAddress}"];
 
 export const personalParagraphPrompt = {

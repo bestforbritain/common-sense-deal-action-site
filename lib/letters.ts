@@ -1,6 +1,6 @@
 /** Fills in and assembles letters from the templates in content/letters/. */
 import { copy } from "@/content/copy";
-import { emailSubject, lettersFor, type LetterTemplate, type Recipient } from "@/content/letters";
+import { emailSubject, lettersFor, northernIrelandParagraph, type LetterTemplate, type Recipient } from "@/content/letters";
 import type { Mp } from "@/lib/constituencies/types";
 
 export const PERSONAL_PARAGRAPH_MAX = 1000;
@@ -47,6 +47,8 @@ export function letterTokens(options: {
  * sit on consecutive lines under "Yours sincerely,".
  *
  * Posted letters print the address at the top instead, so pass `signOffAddress: false`.
+ * Businesses in Northern Ireland get an extra paragraph on the Windsor Framework after the
+ * sector paragraph (`northernIreland: true`).
  */
 export function buildLetter(options: {
   sectorSlug: string;
@@ -54,6 +56,7 @@ export function buildLetter(options: {
   tokens: Record<string, string>;
   personalParagraph?: string;
   signOffAddress?: boolean;
+  northernIreland?: boolean;
 }): string {
   const template: LetterTemplate = lettersFor(options.sectorSlug)[options.recipient];
   const fill = (s: string) => fillTokens(s, options.tokens);
@@ -64,6 +67,7 @@ export function buildLetter(options: {
   return [
     ...template.opening.map(fill),
     fill(template.sectorParagraph),
+    ...(options.northernIreland ? [northernIrelandParagraph] : []),
     ...(personal ? [personal] : []),
     ...template.ask.map(fill),
     fill(closing),

@@ -64,10 +64,16 @@ export async function handleStannpWebhook(payload: Payload, store: PostedStore):
  * Moves a letter on from a Stannp status. Shared by the webhook and by the status
  * check in lib/posted/statusPoll.ts. Returns true if the letter changed.
  */
-export async function applyStannpStatus(store: PostedStore, letter: Letter, status: string): Promise<boolean> {
+export async function applyStannpStatus(store: PostedStore, letter: Letter, rawStatus: string): Promise<boolean> {
+  const status = normaliseStannpStatus(rawStatus);
   let updated = null;
   switch (status) {
+    // Stannp's tracking statuses (knowledge.stannp.com, "Can I track the delivery status"):
+    // Received, Producing, Handed Over, In Transit, Local Delivery, Delivered, Cancelled.
+    // Its webhook docs use "dispatched" instead of Handed Over / In Transit.
     case "dispatched":
+    case "handed_over":
+    case "in_transit":
       updated = await store.transition(letter.id, ["sent"], { status: "dispatched", stannpStatus: status });
       if (updated && updated.email && senderEmails.enabled) {
         const values = { name: updated.senderName, recipient: updated.recipientName };
@@ -94,3 +100,6 @@ export async function applyStannpStatus(store: PostedStore, letter: Letter, stat
   }
   return updated !== null;
 }
+
+/** "Handed Over" → "handed_over", so either spelling of a status matches. */
+export const normaliseStannpStatus = (status: string) => status.trim().toLowerCase().replace(/[\s-]+/g, "_");

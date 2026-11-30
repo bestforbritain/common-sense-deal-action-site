@@ -65,7 +65,7 @@ export const copy = {
     organisation: "A Best for Britain campaign",
     links: [
       { label: "Best for Britain", href: "https://www.bestforbritain.org/" },
-      { label: "Privacy notice", href: "https://www.bestforbritain.org/privacy_policy" },
+      { label: "Privacy notice", href: "https://bestforbritain.org/privacy_policy/" },
       { label: "Terms of use", href: "https://www.bestforbritain.org/terms_of_use" },
       { label: "Contact", href: "mailto:info@bestforbritain.org" },
     ],

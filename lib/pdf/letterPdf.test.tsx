@@ -43,13 +43,14 @@ describe("renderLetterPdf", () => {
 });
 
 describe("posted letter header", () => {
-  it("fits the longest letter, address at the top and a long personal paragraph, on one page", async () => {
+  it("fits the longest letter (NI paragraph, address at the top, long personal paragraph) on one page", async () => {
     const text = buildLetter({
       sectorSlug: "wholesale-import-export",
       recipient: "mp",
       tokens: letterTokens({ sectorSlug: "wholesale-import-export", constituency: "Manchester Central", mp: { addressAs: null, displayName: "Lucy Powell" }, sender }),
       personalParagraph: "We export cheese to France. ".repeat(36).slice(0, 1000),
       signOffAddress: false,
+      northernIreland: true,
     });
     expect(text).not.toContain("1 High Street");
     const result = await renderLetterPdf(text, { ...sender, date: new Date("2026-11-30T23:30:00Z") });

@@ -5,10 +5,11 @@
  * and address, email, letter text and the PDF), keeping only sector, constituency,
  * recipient, status and dates for counts. Only letters in a final state are touched.
  *
- * null means "not decided yet": the job runs but deletes nothing.
- * [TODO JOSHUA: retention period]
+ * null means kept indefinitely: the job runs but deletes nothing. Decision (Joshua,
+ * 30 November 2026): keep letters indefinitely. Best for Britain's privacy notice
+ * (https://bestforbritain.org/privacy_policy/) covers this data.
  *
  * Marketing opt-ins are not covered: they're kept until the person unsubscribes, under
- * Best for Britain's normal supporter data policy. [TODO JOSHUA: confirm]
+ * Best for Britain's normal supporter data policy.
  */
 export const LETTER_RETENTION_DAYS: number | null = null;

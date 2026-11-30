@@ -162,6 +162,12 @@ Construction firms rely on skilled workers and on materials, many of which come 
 
 Our current deal with the EU has added paperwork, delays and costs for businesses of every kind. Buying from and selling to Europe, our biggest trading partner, is harder than it was, and recruiting staff has become more difficult since freedom of movement ended. These costs hold back growth and end up in the prices people pay. EU membership would remove this unnecessary hassle and make it easier for businesses like mine to grow.
 
+## Northern Ireland paragraph
+
+Added after the sector paragraph for businesses in Northern Ireland (draft, 30 November 2026, awaiting sign-off):
+
+Here in Northern Ireland, the Windsor Framework lets us sell goods into the EU single market, but it does not go far enough. Goods coming from Great Britain still face checks and paperwork, services are not covered at all, and we follow many EU rules with little say over them. Only EU membership for the whole UK would remove these barriers for businesses like mine.
+
 ## Fact-check notes
 
 Four claims have a source linked below; the other nine need one before sign-off, or should be softened or cut.

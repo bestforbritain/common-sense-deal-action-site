@@ -61,8 +61,8 @@ export const postedCopy = {
   previewDownload: "Open the preview as a PDF",
   previewStale: "You’ve changed your letter since the preview. Preview it again before you send it.",
   tooLong: "Your letter is too long to fit on one side of A4. Shorten it, then preview it again.",
-  consent: "I agree to Best for Britain printing and posting this letter in my name. [TODO JOSHUA: approve]",
-  consentMissing: "Tick the box to agree to us posting the letter in your name",
+  consent: "I agree to my letter being printed and posted",
+  consentMissing: "Tick the box to agree to your letter being printed and posted",
   submit: "Send my letter",
   submitting: "Sending…",
   errors: {

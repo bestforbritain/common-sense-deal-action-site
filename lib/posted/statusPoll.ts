@@ -10,7 +10,7 @@
 import { getLetterStatus } from "@/lib/stannp";
 import type { PostedStore } from "./store";
 import type { Letter } from "./types";
-import { applyStannpStatus } from "./webhooks";
+import { applyStannpStatus, normaliseStannpStatus } from "./webhooks";
 
 const FINAL = new Set(["delivered", "returned", "cancelled"]);
 
@@ -31,7 +31,7 @@ export async function pollStannpStatuses(
   for (const letter of candidates.slice(0, limit)) {
     outcome.checked++;
     try {
-      const status = await getStatus(letter.stannpId!);
+      const status = normaliseStannpStatus(await getStatus(letter.stannpId!));
       if (status && status !== letter.stannpStatus && (await applyStannpStatus(store, letter, status))) outcome.updated++;
     } catch (error) {
       outcome.failed++;

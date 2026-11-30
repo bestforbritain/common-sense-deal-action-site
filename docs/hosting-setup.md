@@ -36,7 +36,7 @@ Colleagues then need to be members of the Best for Britain Vercel team, or be gi
    - **Project URL**
    - **anon** (or "publishable") key, used for admin sign-in
    - **service_role** key (secret: it bypasses row-level security, so it must only ever go into Vercel's server-side settings)
-5. Admin sign-in: go to **Authentication** → **URL Configuration** and add the live site address plus `https://*.vercel.app/admin/auth/callback` to **Redirect URLs**. Under **Providers**, check **Email** is on.
+5. Admin sign-in: go to **Authentication** → **URL Configuration**. Set **Site URL** to the live site address, and add `https://{live site}/**` (for example `https://common-sense-deal-action-site.vercel.app/**`, and later the custom domain) plus `https://*-best-for-britain.vercel.app/**` to **Redirect URLs**. If a sign-in link lands on the home page, the address it came from is missing here. Under **Providers**, check **Email** is on.
 
 ## 3. Vercel: environment variables
 

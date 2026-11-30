@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { authConfigured, isAllowedAdmin, requireAdmin, supabaseAuthClient } from "@/lib/admin/auth";
-import { approveLetters, rejectLetter } from "@/lib/posted/service";
+import { findSpellingIssues, type SpellingIssue } from "@/lib/admin/spelling";
+import { approveLetters, correctLetter, nextLetterForReview, rejectLetter } from "@/lib/posted/service";
 import { getPostedStore } from "@/lib/posted/store";
 
 // ------------------------------------------------------------ sign in / out
@@ -49,6 +50,61 @@ export async function requeueAction(form: FormData) {
     await store.addAudit({ actor: admin.email, action: "requeue", target: id, details: {} });
   }
   revalidatePath("/admin");
+}
+
+// ------------------------------------------------------------ review one by one
+
+/** Words to leave out of the spelling check: the sender's details, place and recipient. */
+async function knownWordsFor(id: string): Promise<string[]> {
+  const l = await getPostedStore().getLetter(id);
+  return l ? [l.senderName, l.senderRole, l.businessName, l.businessAddress, l.constituencyName, l.recipientName] : [];
+}
+
+export async function checkSpellingAction(id: string, text: string): Promise<SpellingIssue[]> {
+  await requireAdmin();
+  return findSpellingIssues(text, await knownWordsFor(id));
+}
+
+const correctErrors = {
+  "not-found": "That letter no longer exists.",
+  "not-awaiting-approval": "This letter has already been approved or rejected, so it can’t be changed.",
+  empty: "The letter can’t be empty.",
+  "too-long": "With these changes the letter no longer fits on one page. Shorten it, then try again.",
+} as const;
+
+/**
+ * The review form: save corrections, or approve / reject and go to the next letter.
+ * Unsaved corrections are saved first, so approving never posts an out-of-date PDF.
+ */
+export async function reviewAction(_prev: string | null, form: FormData): Promise<string | null> {
+  const admin = await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  const intent = String(form.get("intent") ?? "");
+  const text = form.get("text");
+  if (!id) return "Something went wrong. Reload the page and try again.";
+
+  if (typeof text === "string" && intent !== "reject") {
+    const result = await correctLetter(id, text, admin.email);
+    if (!result.ok) return correctErrors[result.error];
+    if (intent === "save") {
+      revalidatePath(`/admin/letters/${id}`);
+      return result.changed ? "Corrections saved. The PDF below has been rebuilt." : "No changes to save.";
+    }
+  }
+
+  if (intent === "approve") await approveLetters([id], admin.email);
+  else if (intent === "reject") await rejectLetter(id, String(form.get("reason") ?? ""), admin.email);
+  else return null;
+
+  revalidatePath("/admin");
+  const next = await nextLetterForReview(getPostedStore(), id);
+  redirect(next ? `/admin/letters/${next}?reviewed=${intent}` : `/admin?reviewed=done`);
+}
+
+/** /admin/review: start at the oldest letter awaiting approval. */
+export async function firstForReview(): Promise<string | null> {
+  await requireAdmin();
+  return nextLetterForReview();
 }
 
 // ------------------------------------------------------------ settings

@@ -162,3 +162,55 @@
   font-size: 0.875rem;
   opacity: 0.8;
 }
+
+/* One-by-one review */
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #00703c;
+  background: #f3f9f5;
+}
+.review {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid currentColor;
+}
+.spelling {
+  list-style: none;
+  padding: 0;
+}
+.spelling li {
+  margin-bottom: 0.5rem;
+}
+.misspelt {
+  text-decoration: underline wavy #d4351c;
+  margin-right: 0.5rem;
+}
+.suggestion {
+  margin-right: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.suggestion:hover,
+.suggestion:focus-visible {
+  background: #1d70b8;
+  border-color: #1d70b8;
+  color: #fff;
+}
+.reviewText {
+  width: 100%;
+  font-family: Georgia, serif;
+  line-height: 1.5;
+}
+.reviewButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.reviewReject {
+  max-width: 30rem;
+}

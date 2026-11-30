@@ -23,6 +23,7 @@ const newLetter: NewLetter = {
   businessAddress: "M1 1AE",
   email: "sam@example.com",
   letterText: "Dear Minister",
+  printEmail: false,
   pdfSha256: "abc",
   flags: [],
   confirmTokenHash: "hash",

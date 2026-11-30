@@ -10,6 +10,8 @@ import type { PostLetterInput, PostLetterResult } from "@/lib/stannp";
 import {
   approveLetters,
   confirmLetter,
+  correctLetter,
+  nextLetterForReview,
   expireUnconfirmed,
   mpRecipient,
   letterHeader,
@@ -263,5 +265,42 @@ describe("mpRecipient", () => {
   });
   it("returns null without an address", () => {
     expect(mpRecipient({ ...mp, postalAddress: null })).toBeNull();
+  });
+});
+
+describe("correctLetter (staff corrections before approval)", () => {
+  async function waiting() {
+    const result = await submitLetter({ ...input(), previewSha256: sha }, { origin: "", store, senderEmails: false });
+    if (!result.ok) throw new Error(result.error);
+    return result.letterId;
+  }
+
+  it("rebuilds the PDF at a new path, keeps the date, and audits the change", async () => {
+    const id = await waiting();
+    const before = (await store.getLetter(id))!;
+    const result = await correctLetter(id, before.letterText.replace("Dear", "Dear dear"), "staff@bestforbritain.org", store);
+    expect(result).toEqual({ ok: true, changed: true });
+    const after = (await store.getLetter(id))!;
+    expect(after.pdfPath).not.toBe(before.pdfPath);
+    expect(after.pdfSha256).not.toBe(before.pdfSha256);
+    expect(after).toMatchObject({ editedBy: "staff@bestforbritain.org", status: "awaiting_approval" });
+    expect((await store.getPdf(before)).length).toBeGreaterThan(0); // original kept
+    const audit = await store.listAudit();
+    expect(audit[0]).toMatchObject({ action: "edit", target: id });
+    // Unchanged text: nothing to do.
+    expect(await correctLetter(id, after.letterText, "staff@bestforbritain.org", store)).toEqual({ ok: true, changed: false });
+  });
+
+  it("refuses letters that are no longer awaiting approval, or that would run onto a second page", async () => {
+    const id = await waiting();
+    expect(await correctLetter(id, "x".repeat(10) + "\n\n" + "Long paragraph. ".repeat(230), "s", store)).toEqual({ ok: false, error: "too-long" });
+    await approveLetters([id], "s", store);
+    expect(await correctLetter(id, "Changed", "s", store)).toEqual({ ok: false, error: "not-awaiting-approval" });
+  });
+
+  it("picks the oldest waiting letter as next, skipping the one just reviewed", async () => {
+    const first = await waiting();
+    expect(await nextLetterForReview(store, first)).toBeNull();
+    expect(await nextLetterForReview(store)).toBe(first);
   });
 });

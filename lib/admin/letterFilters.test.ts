@@ -67,6 +67,7 @@ describe("listLetters with constituency codes", () => {
       businessAddress: "1 High Street",
       email: "sam@example.com",
       letterText: "Dear MP",
+  printEmail: false,
       pdfSha256: "x",
       flags: [],
       confirmTokenHash: "",

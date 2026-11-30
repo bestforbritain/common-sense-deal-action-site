@@ -45,10 +45,19 @@ export default async function LettersPage({ searchParams }: PageProps<"/admin">)
   const filter: LetterFilter = { status, recipientType, sector, onsCodes: matchingOnsCodes(constituencies, { region, party }) };
   const letters = await getPostedStore().listLetters(filter);
   const approvable = letters.filter((l) => l.status === "awaiting_approval");
+  const waiting = (await getPostedStore().listLetters({ status: "awaiting_approval" }, 500)).length;
 
   return (
     <>
+      {pick("reviewed") === "done" && <p role="status" className={styles.notice}>All done: no more letters are waiting for approval.</p>}
       <h1>Letters</h1>
+      {waiting > 0 && (
+        <p>
+          <Link href="/admin/review" className={formStyles.button}>
+            {`Review letters one by one (${waiting} waiting)`}
+          </Link>
+        </p>
+      )}
       <form method="get" className={styles.filters}>
         <label>
           Status

@@ -11,17 +11,17 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)
 - [ ] **Edge-case copy:** lookup errors, Speaker, vacant seat, no email, no postal address (`content/copy.ts`)
 - [ ] **Email flow copy and opt-in wording** (`content/copy.ts`). Bump the opt-in `version` if the wording changes.
-- [ ] **BCC address** for emails to MPs, or none (`components/actions/EmailComposer.tsx`)
-- [ ] **Posted letter:** copy, consent wording, letter footer line on or off (`content/postedLetter.ts`)
-- [ ] **Transactional emails:** wording and sending domain (`content/postedLetter.ts`)
-- [ ] **Minister's address:** 70 Whitehall, or 1 Horse Guards Road (`content/minister.ts`)
+- [x] **BCC:** none (decided 30 November 2026)
+- [ ] **Posted letter:** copy and footer line on or off (`content/postedLetter.ts`). Consent line set to “I agree to my letter being printed and posted” (30 November 2026).
+- [x] **Transactional emails:** not used. No email provider (decided 30 November 2026).
+- [x] **Minister's address:** FCDO, King Charles Street, London SW1A 2AH (decided 30 November 2026)
 - [ ] **Action summaries** (`content/actions.ts`)
 - [ ] **Sector-to-ONS mapping** (`content/sectors.ts`)
 - [ ] **Flagged words list** (`content/moderation.ts`)
-- [ ] **Retention period** (`content/privacy.ts`)
-- [ ] **Northern Ireland letter wording:** NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
+- [x] **Retention period:** indefinite (decided 30 November 2026). The retention job runs but removes nothing.
+- [ ] **Northern Ireland letter wording:** a Windsor Framework paragraph (“does not go far enough”) is now added to every NI letter, drafted 30 November 2026: approve the wording in `content/letters/shared.ts`. Earlier note: NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
 - [ ] **Letter wording sign-off:** `inputs/letters.md` is a draft. Its fact-check table lists nine claims still needing a source.
-- [ ] **Postage class**, e.g. first class (`lib/stannp.ts` → `addons`)
+- [x] **Postage class:** second class, Stannp's standard service with no add-on (decided 30 November 2026)
 - [ ] **Subdomain**
 
 ## 2. Accounts and keys (owners of each account)
@@ -35,15 +35,17 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [x] **Cloudflare Turnstile** widget, with keys in Vercel for Production (§5). Add the subdomain to its hostnames when chosen.
 - [x] **Stannp:** API key in Vercel (Production and Preview, Sensitive). `STANNP_LIVE` **not set** yet (§6).
 - [x] **Stannp status updates:** our Stannp account has no webhooks, so since 30 November 2026 an hourly cron (`/api/cron/stannp-status`, `lib/posted/statusPoll.ts`) asks Stannp for the status of each sent letter. Nothing to set up beyond the API key. The webhook route stays in the code, unused; if webhooks become available, point one at `https://{site}/api/webhooks/stannp` (`STANNP_WEBHOOK_SECRET` is already in Vercel for Production).
-- [ ] **Stannp return address:** confirm how undelivered letters are returned (it isn't documented for letters)
-- [ ] **Transactional email provider (optional for launch):** since 30 November 2026, posted letters skip email confirmation and go straight to staff approval (`senderEmails.enabled = false` in `content/postedLetter.ts`). Staff approve every letter, and nobody checks the sender owns the email address they gave. To bring confirmation back: choose a provider (UK or EU data handling), verify the sending domain, wire it into `lib/mailer.ts`, then set `senderEmails.enabled` to `true`.
+- [ ] **Stannp returns:** Stannp's public pages don't say what happens to undelivered letters, whether a return address is printed, or whether returns are reported. Ask Stannp support (webchat, or 01271 320 863).
+- [x] **Transactional email provider:** none (decided 30 November 2026). For reference: since 30 November 2026, posted letters skip email confirmation and go straight to staff approval (`senderEmails.enabled = false` in `content/postedLetter.ts`). Staff approve every letter, and nobody checks the sender owns the email address they gave. To bring confirmation back: choose a provider (UK or EU data handling), verify the sending domain, wire it into `lib/mailer.ts`, then set `senderEmails.enabled` to `true`.
 - [ ] **DPAs:** Supabase, Vercel, Stannp, Cloudflare (and the email provider, if one is added)
-- [ ] **Privacy notice:** updated, and linked in the footer
+- [ ] **Privacy notice:** Best for Britain's notice (https://bestforbritain.org/privacy_policy/) is linked in the footer. Check it covers posted letters (sending letter details to Stannp) and indefinite retention.
 - [ ] **Custom domain** added in Vercel
 
 ## 3. Checks on the preview deployment
 
 - [x] Run the MP refresh cron once and check `constituencies` has 650 rows
+- [ ] **Run migration 0005** (`supabase/migrations/0005_print_email_and_edits.sql`) in the Supabase SQL editor **before** deploying the review tools
+- [ ] Review letters one by one in Admin (**Review letters one by one**): spelling suggestions, save corrections, approve or reject and next
 - [ ] Email your MP, end to end, on a phone and on a desktop
 - [ ] Posted letter, end to end, for **both** recipients: preview → submit → approve in admin → Stannp **test mode** → sample PDF linked in admin
 - [x] **Posted letter design** (30 November 2026): letterhead with date top right, Source Serif, optional printed email, left edge lined up with Stannp's address; live
@@ -53,7 +55,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] Set a daily cap of 1, approve two letters, and check the second waits
 - [ ] Download each CSV export and check it in a spreadsheet
 - [ ] Do the manual accessibility checks in `docs/accessibility.md`
-- [ ] After the first live letter, check its status moves on in admin within an hour (sent → dispatched). Stannp doesn't publish its list of status names, so check the Stannp status shown on the letter matches one the code expects (`printing`, `dispatched`, `local_delivery`, `delivered`, `returned`, `cancelled`).
+- [ ] After the first live letter, check its status moves on in admin within an hour (sent → dispatched). Stannp doesn't publish its list of status names, so check the Stannp status shown on the letter matches one the code expects (Stannp's help pages list Received, Producing, Handed Over, In Transit, Local Delivery, Delivered, Cancelled; Handed Over and In Transit count as dispatched).
 
 ## 4. Go live (on Joshua's word)
 

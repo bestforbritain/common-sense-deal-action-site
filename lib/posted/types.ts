@@ -30,6 +30,8 @@ export type Letter = {
   businessAddress: string;
   email: string;
   letterText: string;
+  /** The sender asked for their email to be printed in the letterhead. */
+  printEmail: boolean;
   pdfSha256: string;
   pdfPath: string;
   flags: string[];
@@ -49,6 +51,9 @@ export type Letter = {
   stannpStatus: string | null;
   failureReason: string | null;
   anonymisedAt: string | null;
+  /** Set when staff corrected the letter's text before approving it. */
+  editedAt: string | null;
+  editedBy: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -71,6 +76,8 @@ export type NewLetter = Omit<
   | "stannpStatus"
   | "failureReason"
   | "anonymisedAt"
+  | "editedAt"
+  | "editedBy"
   | "createdAt"
   | "updatedAt"
   | "pdfPath"

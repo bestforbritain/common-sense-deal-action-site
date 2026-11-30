@@ -173,6 +173,7 @@ export async function submitLetter(
         businessAddress: input.businessAddress.trim(),
         email: input.email.trim(),
         letterText: input.letterText,
+        printEmail: input.printEmail === true,
         pdfSha256: rendered.sha256,
         flags: flagsFor([input.letterText, input.senderName, input.role, input.businessName, input.businessAddress]),
         confirmTokenHash: hashToken(token),
@@ -272,6 +273,49 @@ export async function approveLetters(ids: string[], actor: string, store: Posted
   }
   if (approved) await processQueue({ store });
   return approved;
+}
+
+export type CorrectResult = { ok: true; changed: boolean } | { ok: false; error: "not-found" | "not-awaiting-approval" | "empty" | "too-long" };
+
+/**
+ * Staff correct a letter's text (e.g. spelling) before approving it. The PDF is rebuilt
+ * with the same letterhead and date, saved at a new path (the sender's original stays in
+ * storage), and the change is audited. Only letters awaiting approval can be corrected.
+ */
+export async function correctLetter(id: string, newText: string, actor: string, store: PostedStore = getPostedStore()): Promise<CorrectResult> {
+  const letter = await store.getLetter(id);
+  if (!letter) return { ok: false, error: "not-found" };
+  if (letter.status !== "awaiting_approval") return { ok: false, error: "not-awaiting-approval" };
+  const text = newText.replace(/\r\n/g, "\n");
+  if (text === letter.letterText) return { ok: true, changed: false };
+
+  const rendered = await renderLetterPdf(
+    text,
+    letterHeader({ businessName: letter.businessName, businessAddress: letter.businessAddress, email: letter.email, printEmail: letter.printEmail }, new Date(letter.createdAt)),
+  );
+  if (!rendered.ok) return { ok: false, error: rendered.reason };
+
+  const now = new Date().toISOString();
+  const pdfPath = `${letter.id}-edited-${Date.now()}.pdf`;
+  await store.savePdf(pdfPath, rendered.pdf);
+  const updated = await store.transition(id, ["awaiting_approval"], {
+    letterText: text,
+    pdfSha256: rendered.sha256,
+    pdfPath,
+    flags: flagsFor([text, letter.senderName, letter.senderRole, letter.businessName, letter.businessAddress]),
+    editedAt: now,
+    editedBy: actor,
+  });
+  if (!updated) return { ok: false, error: "not-awaiting-approval" };
+  await store.addAudit({ actor, action: "edit", target: id, details: { before: letter.letterText, after: text, previousPdf: letter.pdfPath } });
+  return { ok: true, changed: true };
+}
+
+/** The oldest letter still awaiting approval, after the one just reviewed (for "next"). */
+export async function nextLetterForReview(store: PostedStore = getPostedStore(), excludeId?: string): Promise<string | null> {
+  const waiting = await store.listLetters({ status: "awaiting_approval" }, 500);
+  const oldest = waiting.filter((l) => l.id !== excludeId).sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+  return oldest?.id ?? null;
 }
 
 export async function rejectLetter(id: string, reason: string, actor: string, store: PostedStore = getPostedStore()): Promise<boolean> {

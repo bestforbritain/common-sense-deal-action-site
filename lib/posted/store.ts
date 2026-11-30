@@ -16,6 +16,8 @@ export interface PostedStore {
   getLetter(id: string): Promise<Letter | null>;
   getLetterByTokenHash(hash: string): Promise<Letter | null>;
   getPdf(letter: Letter): Promise<Uint8Array>;
+  /** Stores a PDF at a new path (used when staff correct a letter; the original is kept). */
+  savePdf(pdfPath: string, pdf: Uint8Array): Promise<void>;
   listLetters(filter: LetterFilter, limit?: number): Promise<Letter[]>;
   /** Every letter, for stats and exports. */
   allLetters(): Promise<Letter[]>;
@@ -105,6 +107,8 @@ export function createMemoryStore(memory: Memory = { letters: new Map(), pdfs: n
         stannpStatus: null,
         failureReason: null,
         anonymisedAt: null,
+        editedAt: null,
+        editedBy: null,
         createdAt: now,
         updatedAt: now,
       };
@@ -119,6 +123,9 @@ export function createMemoryStore(memory: Memory = { letters: new Map(), pdfs: n
     async getLetterByTokenHash(hash) {
       for (const l of memory.letters.values()) if (l.confirmTokenHash === hash) return { ...l };
       return null;
+    },
+    async savePdf(pdfPath, pdf) {
+      memory.pdfs.set(pdfPath, pdf);
     },
     async getPdf(letter) {
       const pdf = memory.pdfs.get(letter.pdfPath);
@@ -239,6 +246,10 @@ function createSupabaseStore(db: SupabaseClient): PostedStore {
     async getLetterByTokenHash(hash) {
       const data = check(await db.from("letters").select().eq("confirm_token_hash", hash).maybeSingle(), "Reading a letter");
       return data ? fromRow<Letter>(data) : null;
+    },
+    async savePdf(pdfPath, pdf) {
+      const upload = await db.storage.from("letters").upload(pdfPath, pdf, { contentType: "application/pdf", upsert: false });
+      if (upload.error) throw new Error(`Storing the PDF failed: ${upload.error.message}`);
     },
     async getPdf(letter) {
       const { data, error } = await db.storage.from("letters").download(letter.pdfPath);

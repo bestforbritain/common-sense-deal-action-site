@@ -17,6 +17,7 @@ const base: NewLetter = {
   businessAddress: "1 High Street",
   email: "sam@example.com",
   letterText: "Dear Minister",
+  printEmail: false,
   pdfSha256: "abc",
   flags: [],
   confirmTokenHash: "t1",

@@ -54,9 +54,6 @@ export function EmailSentForm({ constituency, sector, mpName }: { constituency: 
     return (
       <div className={styles.sent} role="status">
         <p className={styles.sentThanks}>{fill(text.sentThanks, { name: mpName })}</p>
-        <p>
-          {text.suggestPosted} <a href="#action-posted-letter">{text.suggestPostedLink}</a>
-        </p>
       </div>
     );
   }

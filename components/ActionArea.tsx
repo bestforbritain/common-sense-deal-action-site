@@ -34,6 +34,7 @@ export function ActionArea({ constituency, sector }: { constituency: Constituenc
             constituency={constituency}
             sector={sector}
             verified={confirmed}
+            revealLabel={action.revealLabel}
           />
         );
       })}

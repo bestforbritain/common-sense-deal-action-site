@@ -42,16 +42,17 @@ export const copy = {
 
     why: {
       heading: "Why EU membership is common sense",
-      // Verbatim from the brief. The business paragraph (from block 2) moved to the top on
-      // 27 November 2026; the rest of block 2 was removed. The £92bn sentence was changed on
-      // 26 November 2026 to say "in the long run". [TODO JOSHUA: approve this wording]
+      // Rewritten 1 December 2026 after team feedback: lead with the concrete examples
+      // (the Luton line was the strongest), cut repetition (Dover and "hassle" each
+      // appeared twice; two general paragraphs went), and keep to the examples and figures
+      // already in the brief. [TODO JOSHUA: approve]
       paragraphs: [
-        "If you run a business you’ll find that buying and selling parts, or selling your finished products, becomes faster and cheaper if the UK and the EU agree a {csd}. There will be fewer forms to fill in and transport costs will go down - mostly because ports like Dover won’t be bogged down with paperwork.",
-        "Red tape moving car parts from Germany shouldn’t cost jobs at car plants in Luton. British goods destined for French shops shouldn’t get stuck for twenty hours at Dover. And you shouldn’t be stopped from working or travelling in places like Paris, Barcelona, or Berlin.",
+        "Red tape moving car parts from Germany shouldn’t cost jobs at car plants in Luton.",
+        "British goods bound for French shops shouldn’t sit for twenty hours at Dover.",
+        "And you shouldn’t be stopped from working or travelling in Paris, Barcelona or Berlin.",
         "[[It’s just common sense.]]",
-        "Our current deal with the EU is causing too much hassle for ordinary people and business owners.",
-        "By rejoining the EU we can get rid of this unnecessary hassle. We can return freedom of movement. We can supercharge the UK economy and drive costs down.",
-        "EU membership could deliver at least £92bn in economic growth in the long run, and £43bn in additional exports each and every year.",
+        "If you run a business, a {csd} means fewer forms when you buy parts or sell what you make, and lower transport costs, because our ports aren’t bogged down with paperwork.",
+        "Rejoining the EU would bring back freedom of movement, and could add at least £92bn to the economy in the long run and £43bn in exports every year.",
         "[[It’s just common sense.]]",
       ],
       sourceLabel: "Source: Frontier Economics for Best for Britain",
@@ -149,8 +150,6 @@ export const copy = {
     sentButton: "I’ve sent it",
     sentThanks: "Thank you for writing to {name}.",
     sentError: "We couldn’t record that just now. Try again in a minute.",
-    suggestPosted: "You can also send a posted letter to your MP or the Minister.",
-    suggestPostedLink: "Send a posted letter",
     marketing: {
       emailLabel: "Your email address",
       // [TODO JOSHUA: approve opt-in wording]. Bump `version` whenever the wording changes.

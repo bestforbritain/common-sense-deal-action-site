@@ -88,3 +88,34 @@
   border: 2px solid var(--colour-navy);
   background: var(--colour-white);
 }
+
+/* An action offered behind a button (content/actions.ts → revealLabel). */
+.reveal {
+  max-width: 46rem;
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--colour-navy);
+}
+
+.revealButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--colour-red, #d4351c);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.revealButton:hover {
+  text-decoration-thickness: 4px;
+}
+
+.revealButton:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}

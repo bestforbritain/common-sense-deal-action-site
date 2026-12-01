@@ -13,6 +13,8 @@ export type ActionProps = {
   sector: Sector;
   /** The confirmed business postcode, or null until the constituent check is done. */
   verified: VerifiedPostcode | null;
+  /** If set, the action starts closed behind a button with this label. */
+  revealLabel?: string;
 };
 
 export const actionComponents: Record<ActionId, ComponentType<ActionProps>> = {

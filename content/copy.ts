@@ -45,14 +45,14 @@ export const copy = {
       // Rewritten 1 December 2026 after team feedback: lead with the concrete examples
       // (the Luton line was the strongest), cut repetition (Dover and "hassle" each
       // appeared twice; two general paragraphs went), and keep to the examples and figures
-      // already in the brief. Approved by Joshua, 1 December 2026.
+      // already in the brief. Final wording from Joshua, 1 December 2026.
       paragraphs: [
         "Red tape moving car parts from Germany shouldn’t cost jobs at car plants in Luton.",
         "British goods bound for French shops shouldn’t sit for twenty hours at Dover.",
-        "And you shouldn’t be stopped from working or travelling in Paris, Barcelona or Berlin.",
+        "And you should be free to work, trade and travel in Paris, Barcelona or Berlin.",
         "[[It’s just common sense.]]",
-        "If you run a business, a {csd} means fewer forms when you buy parts or sell what you make, and lower transport costs, because our ports aren’t bogged down with paperwork.",
-        "Rejoining the EU would bring back freedom of movement, and could add at least £92bn to the economy in the long run and £43bn in exports every year.",
+        "If you run a business, EU membership means fewer forms when you buy parts or sell what you make. It also means lower transport costs, because our ports would no longer be clogged with paperwork.",
+        "For all of us, it would bring back freedom of movement and could add at least £92bn to the economy in the long run, plus £43bn in exports every year.",
         "[[It’s just common sense.]]",
       ],
       sourceLabel: "Source: Frontier Economics for Best for Britain",

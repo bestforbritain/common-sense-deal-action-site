@@ -45,7 +45,7 @@ export const copy = {
       // Rewritten 1 December 2026 after team feedback: lead with the concrete examples
       // (the Luton line was the strongest), cut repetition (Dover and "hassle" each
       // appeared twice; two general paragraphs went), and keep to the examples and figures
-      // already in the brief. [TODO JOSHUA: approve]
+      // already in the brief. Approved by Joshua, 1 December 2026.
       paragraphs: [
         "Red tape moving car parts from Germany shouldn’t cost jobs at car plants in Luton.",
         "British goods bound for French shops shouldn’t sit for twenty hours at Dover.",

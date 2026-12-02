@@ -31,10 +31,22 @@ export function ConstituentCheck(props: {
   const [elsewhere, setElsewhere] = useState<{ slug: string; name: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Set when this form confirms the postcode, so focus can follow to the confirmation
+  // (otherwise the focused field disappears and keyboard and screen-reader users are lost).
+  const justConfirmed = useRef(false);
 
   if (props.verified?.constituencySlug === props.constituencySlug) {
     return (
-      <p className={styles.confirmed}>
+      <p
+        className={styles.confirmed}
+        tabIndex={-1}
+        ref={(el) => {
+          if (el && justConfirmed.current) {
+            justConfirmed.current = false;
+            el.focus();
+          }
+        }}
+      >
         {fill(text.confirmed, { postcode: props.verified.postcode })}{" "}
         <button type="button" className={styles.linkButton} onClick={clearVerifiedPostcode}>
           {text.change}
@@ -56,6 +68,7 @@ export function ConstituentCheck(props: {
     const result = await requestLookup(postcode);
     setBusy(false);
     if (result.kind === "ok") {
+      justConfirmed.current = result.constituency.slug === props.constituencySlug;
       saveVerifiedPostcode({ postcode: formatPostcode(postcode), constituencySlug: result.constituency.slug });
       if (result.constituency.slug !== props.constituencySlug) setElsewhere(result.constituency);
       return;

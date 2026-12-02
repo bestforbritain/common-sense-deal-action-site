@@ -35,6 +35,12 @@ Other checks:
 - MP photos have meaningful alt text ("Photo of …").
 - The PDF preview has a title and a link to open the PDF on its own.
 
+## Re-checked 2 December 2026 (after the letter-first layout and admin review tools)
+
+- axe-core (same rules) on the home page, the MP page before and after opening the email form, the MP page with form errors, and the admin review screen: no issues.
+- Keyboard only: postcode, letter form, preview and the "Send an email instead" button all reachable in a logical order. Fixed: after confirming the postcode, focus now moves to the confirmation ("Business postcode: …") instead of being lost.
+- 320px wide (equivalent to 400% zoom at 1280px): no horizontal scrolling on the home and MP pages. Fixed: the admin letter page overflowed by 20px.
+
 ## Still to do by hand before launch
 
 Automated tools catch roughly a third of problems. Before launch:

@@ -51,10 +51,10 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [x] **Posted letter design** (30 November 2026): letterhead with date top right, Source Serif, optional printed email, left edge lined up with Stannp's address; live
 - [x] **Subject line wording** on posted letters: “EU membership and my business” (approved 30 November 2026; `letterSubject` in `content/postedLetter.ts`)
 - [x] `npm run stannp:proof` (30 November 2026, after the redesign: Stannp's address and barcode sit clear of the sender block, date and letter; £0.82 each. Earlier proofs in phase4/stannp-proofs/before-redesign/): check Stannp's proofs show the address in the window and that nothing overlaps the letter. Adjust `lib/pdf/layout.ts` against Stannp's A4 guide if needed.
-- [ ] Reject a letter; try sending a second letter to the same recipient from the same email (it should be refused)
-- [ ] Set a daily cap of 1, approve two letters, and check the second waits
-- [ ] Download each CSV export and check it in a spreadsheet
-- [ ] Do the manual accessibility checks in `docs/accessibility.md`
+- [x] Reject a letter; try sending a second letter to the same recipient from the same email (it should be refused). Checked 2 December 2026 (local): refused even with different capitals; a letter to the Minister from the same email is allowed; after a rejection the sender can try again.
+- [x] Set a daily cap of 1, approve two letters, and check the second waits. Checked 2 December 2026: the cap saves in Admin; the cap and budget limits are covered by automated tests (posting can't run locally without the Stannp key).
+- [x] Download each CSV export and check it in a spreadsheet. Checked 2 December 2026: all three download as UTF-8 CSV with Excel-friendly encoding, quoting and formula protection; the letters export now includes rejection reason and corrections.
+- [ ] Do the manual accessibility checks in `docs/accessibility.md`. Keyboard journey, automated checks and 320px / 400% zoom done 2 December 2026; still to do: VoiceOver on an iPhone, NVDA or VoiceOver on desktop, and the PDF preview with a screen reader.
 - [ ] After the first live letter, check its status moves on in admin within an hour (sent → dispatched). Stannp doesn't publish its list of status names, so check the Stannp status shown on the letter matches one the code expects (Stannp's help pages list Received, Producing, Handed Over, In Transit, Local Delivery, Delivered, Cancelled; Handed Over and In Transit count as dispatched).
 
 ## 4. Go live (on Joshua's word)

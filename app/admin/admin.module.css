@@ -93,6 +93,7 @@
 
 .detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
@@ -104,7 +105,7 @@
 
 .dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.375rem 1rem;
   margin: 0 0 1.5rem;
 }
@@ -116,6 +117,7 @@
 .dl dd {
   margin: 0;
   white-space: pre-line;
+  overflow-wrap: anywhere; /* long email addresses on narrow screens */
 }
 
 .pdf {

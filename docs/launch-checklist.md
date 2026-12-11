@@ -17,7 +17,7 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [x] **BCC:** none (decided 30 November 2026)
 - [x] **Posted letter:** copy and footer line on or off (`content/postedLetter.ts`). Consent line set to “I agree to my letter being printed and posted” (30 November 2026).
 - [x] **Transactional emails:** not used. No email provider (decided 30 November 2026).
-- [x] **Minister's address:** FCDO, King Charles Street, London SW1A 2AH (decided 30 November 2026)
+- [x] **Minister's address:** Cabinet Office, 70 Whitehall, London SW1A 2AS, matching his letterhead (11 December 2026; briefly the FCDO's address from 30 November)
 - [x] **Action summaries** (`content/actions.ts`): approved with “the Minister for European Relations” (11 December 2026)
 - [x] **Five new sectors' paragraphs** (charity and non-profit, health and social care, education, energy, tech and software), approved 11 December 2026 (`content/letters/`, `inputs/letters.md`)
 - [x] **Sharing image** (`app/opengraph-image.tsx`) and **thank-you share wording** (`content/share.ts`), approved 11 December 2026

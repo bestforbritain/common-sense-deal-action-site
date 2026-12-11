@@ -61,10 +61,14 @@ export const postedCopy = {
   // Sticky step indicator (feedback, 11 December 2026).
   steps: { label: "Steps to send your letter", details: "Your details", letter: "Your letter", check: "Check and send" },
   checkHeading: "Check and send",
-  // Shown as the letter nears a full page (about 2,400 characters; a page holds about 2,800).
+  // Live warnings as the letter grows (about 2,400 characters amber, 2,750 red; a page
+  // holds about 2,800). Shown at the top of "Your letter" and under the story field
+  // (feedback, 11 December 2026).
   nearlyFull: "Your letter is nearly a full page.",
-  overFull: "Your letter may be too long for one page.",
   emailInstead: "To send a longer message, email your MP",
+  overFull: "Your letter is too long to fit on one page.",
+  overFullEmail: "Shorten it, or email your MP instead to send a longer message",
+  overFullNoEmail: "Shorten it so it fits on one side of A4.",
   previewStale: "You’ve changed your letter since the preview. Preview it again before you send it.",
   tooLong: "Your letter is too long to fit on one side of A4. Shorten it, then preview it again.",
   consent: "I agree to my letter being printed and posted",

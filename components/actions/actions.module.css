@@ -194,11 +194,30 @@
   scroll-margin-top: 4rem;
 }
 
-.lengthWarning {
-  margin: -0.5rem 0 1.5rem;
+/* Live letter-length warnings: amber when nearly full, red when too long. */
+.lengthWarning,
+.lengthError {
+  margin: 0 0 1.5rem;
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--colour-red);
-  background: var(--colour-cream);
+  border-left: 6px solid #d88a00;
+  background: #fff4dc;
+}
+
+.lengthError {
+  border-left-color: var(--colour-error);
+  background: #fdeaea;
+  color: var(--colour-error);
+}
+
+.lengthWarning button,
+.lengthError button {
+  display: inline;
+  padding: 0;
+  text-align: left;
+}
+
+.lengthError button {
+  color: inherit;
 }
 
 /* Plain on-screen version of the posted letter. */

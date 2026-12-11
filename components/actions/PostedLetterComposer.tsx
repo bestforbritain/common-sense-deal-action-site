@@ -57,6 +57,32 @@ const STEPS: Step[] = [
   { id: "posted-step-check", label: text.steps.check },
 ];
 
+/**
+ * Live warning as the letter nears or passes a full page, so people needn't preview to
+ * find out. Amber when nearly full, red when it probably won't fit. `announce` makes one
+ * copy a live region, so screen readers hear it once, not twice.
+ */
+function LengthWarning({ length, onEmail, announce }: { length: number; onEmail?: () => void; announce?: boolean }) {
+  const over = length >= OVER_FULL;
+  const show = length >= NEARLY_FULL;
+  return (
+    <div role={announce ? "status" : undefined}>
+      {show && (
+        <p className={over ? styles.lengthError : styles.lengthWarning}>
+          <strong>{over ? text.overFull : text.nearlyFull}</strong>{" "}
+          {onEmail ? (
+            <button type="button" className={formStyles.linkButton} onClick={onEmail}>
+              {over ? text.overFullEmail : text.emailInstead}
+            </button>
+          ) : (
+            over && text.overFullNoEmail
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Send a posted letter: recipient → details → editable letter → preview → submit. */
 export function PostedLetterComposer({
   constituency,
@@ -261,10 +287,12 @@ export function PostedLetterComposer({
           footer={fill(copy.email.personalCount, { count: personal.length.toLocaleString("en-GB"), max: PERSONAL_PARAGRAPH_MAX.toLocaleString("en-GB") })}
           wide
         />
+        <LengthWarning length={length} onEmail={canEmailMp ? openEmail : undefined} />
       </div>
 
       <div id="posted-step-letter" className={styles.stepAnchor}>
         <h4 className={styles.stepHeading}>{text.letterHeading}</h4>
+        <LengthWarning length={length} onEmail={canEmailMp ? openEmail : undefined} announce />
         <TextField
           id="posted-letter"
           label={copy.email.letterLabel}
@@ -277,16 +305,6 @@ export function PostedLetterComposer({
           footer={fill(text.letterLength, { count: length.toLocaleString("en-GB") })}
           wide
         />
-        {length >= NEARLY_FULL && (
-          <p className={styles.lengthWarning} role="status">
-            {length >= OVER_FULL ? text.overFull : text.nearlyFull}{" "}
-            {canEmailMp && (
-              <button type="button" className={formStyles.linkButton} onClick={openEmail}>
-                {text.emailInstead}
-              </button>
-            )}
-          </p>
-        )}
         {edit !== null && (
           <p>
             <button type="button" className={formStyles.linkButton} onClick={() => setEdit(null)}>

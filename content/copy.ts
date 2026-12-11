@@ -17,8 +17,15 @@ export const copy = {
   skipLink: "Skip to content",
 
   header: {
-    // Alt text for the logo, which also links to the home page.
+    // Accessible name of the logo, which also links to the home page.
     logoAlt: "A ‘Common Sense’ Deal with Europe: home",
+    // The logo's words (rebuilt in code on 11 December 2026). The tagline's {bold} part
+    // is set in bold, like the campaign's original "it makes sense".
+    logoBefore: "A",
+    logoBlock: "‘COMMON SENSE’ DEAL",
+    logoAfter: "WITH EUROPE",
+    tagline: "Tell your MP why EU membership {bold} for your business.",
+    taglineBold: "makes sense",
   },
 
   home: {

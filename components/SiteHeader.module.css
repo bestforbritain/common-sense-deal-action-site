@@ -8,17 +8,57 @@
   padding: 1.25rem var(--gutter);
 }
 
+/* The logo: flag fragment, campaign name with the red block, tagline. Built in code
+   (11 December 2026) so the words can change; content/copy.ts → header. */
 .logoLink {
-  display: block;
-  width: min(100%, 36.5rem);
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 0.875rem);
+  color: var(--colour-white);
+  text-decoration: none;
 }
 
 .logoLink:focus-visible {
   outline-color: var(--colour-white);
 }
 
-.logo {
-  display: block;
-  width: 100%;
-  height: auto;
+.flag {
+  flex: none;
+  width: auto;
+  height: clamp(2.5rem, 7vw, 3.75rem);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.name {
+  font-size: clamp(1.0625rem, 4.4vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.block {
+  white-space: nowrap;
+  padding: 0 0.3em;
+  background: var(--colour-red);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.tagline {
+  font-size: clamp(0.75rem, 2.2vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tagline strong {
+  font-weight: 800;
 }

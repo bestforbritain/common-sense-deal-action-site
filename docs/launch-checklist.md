@@ -6,6 +6,7 @@ Work through this top to bottom. **Live posting is switched on only when Joshua 
 
 Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time of writing:
 
+- [x] **Logo:** rebuilt in code (11 December 2026) with the tagline “Tell your MP why EU membership makes sense for your business.” (`content/copy.ts` → `header`)
 - [x] **Home page:** headline, intro line, heading above the copy, page title and description (`content/copy.ts`)
 - [ ] **Panel figures:** wording with "in the long run" (`content/copy.ts`)
 - [ ] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)

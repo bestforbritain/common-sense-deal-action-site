@@ -4,7 +4,7 @@
  *
  * `onsGroups` maps each sector to the ONS broad industry group(s) used in the
  * Commons Library's UK Business Counts data, so sector statistics can be added later.
- * [TODO JOSHUA: check mapping] Some sectors only partly match an ONS group
+ * Mapping Approved by Joshua, 11 December 2026. Some sectors only partly match an ONS group
  * (e.g. food and drink production sits inside "Manufacturing").
  */
 

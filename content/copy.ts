@@ -4,7 +4,7 @@
  * - `{csd}` renders the campaign name, ‘COMMON SENSE’ DEAL, in the live site's style
  *   (see components/CampaignName.tsx).
  * - `[[words]]` puts the same red block around those words (see components/RichText.tsx).
- * - Anything marked [TODO JOSHUA: …] is a placeholder or a draft awaiting sign-off.
+ * - All wording here was signed off by 11 December 2026 ("Common Sense Deal: wording sign-off" doc).
  *   Placeholders are shown on the page so they can't slip through unnoticed.
  */
 
@@ -69,7 +69,7 @@ export const copy = {
   },
 
   footer: {
-    // [TODO JOSHUA: confirm footer links] Prefilled from the live campaign site's footer.
+    // Prefilled from the live campaign site's footer. Approved by Joshua, 11 December 2026.
     organisation: "A Best for Britain campaign",
     links: [
       { label: "Best for Britain", href: "https://www.bestforbritain.org/" },
@@ -79,7 +79,7 @@ export const copy = {
     ],
   },
 
-  // Lookup and action-page states. Used from Phase 2. All [TODO JOSHUA: approve].
+  // Lookup and action-page states. Approved by Joshua, 11 December 2026.
   lookup: {
     notRecognised: "We don’t recognise that postcode. Check it’s the postcode of your business premises, not a PO Box.",
     retired: "That postcode was retired in {year}. Enter your business’s current postcode.",
@@ -89,7 +89,7 @@ export const copy = {
     retry: "Try again",
   },
 
-  // Action page: /act/{constituency}/{sector}. All [TODO JOSHUA: approve].
+  // Action page: /act/{constituency}/{sector}. Approved by Joshua, 11 December 2026.
   action: {
     pageTitle: "Write to your MP in {constituency}",
     mpLine: "{name}, {party} MP for {constituency}",
@@ -113,7 +113,7 @@ export const copy = {
     comingSoon: "This action is being built and will be added in the next phase.",
   },
 
-  // Email your MP. All [TODO JOSHUA: approve] unless noted.
+  // Email your MP. Approved by Joshua, 11 December 2026.
   email: {
     needsPostcode: "Confirm your business postcode above to write your email.",
     detailsHeading: "Your details",
@@ -159,8 +159,8 @@ export const copy = {
     sentError: "We couldn’t record that just now. Try again in a minute.",
     marketing: {
       emailLabel: "Your email address",
-      // [TODO JOSHUA: approve opt-in wording]. Bump `version` whenever the wording changes.
-      version: "draft-2026-11-26",
+      // Approved by Joshua, 11 December 2026 (same words as the draft). Bump `version` whenever the wording changes.
+      version: "2026-12-11",
       optIn: "Keep me updated by email about Best for Britain’s campaigns. You can unsubscribe at any time.",
       // Shown next to the opt-in box (feedback, 11 December 2026).
       privacyLink: "Read our privacy notice",

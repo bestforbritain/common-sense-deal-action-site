@@ -4,25 +4,25 @@ Work through this top to bottom. **Live posting is switched on only when Joshua 
 
 ## 1. Decisions and wording (Joshua)
 
-The remaining wording is collected for sign-off in the doc “Common Sense Deal: wording sign-off” (https://claude.ai/artifact/LYmGQBvgzZ51dSgKAHxmkD), 11 December 2026.
+All remaining wording was approved as written on 11 December 2026 (letter footer line kept off), via the doc “Common Sense Deal: wording sign-off” (https://claude.ai/artifact/LYmGQBvgzZ51dSgKAHxmkD), 11 December 2026.
 
 Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time of writing:
 
 - [x] **Logo:** rebuilt in code (11 December 2026) with the tagline “Tell your MP why EU membership makes sense for your business.” (`content/copy.ts` → `header`)
 - [x] **Home page:** headline, intro line, heading above the copy, page title and description (`content/copy.ts`)
 - [x] **Panel figures:** settled by the final home page copy (1 December 2026)
-- [ ] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)
-- [ ] **Edge-case copy:** lookup errors, Speaker, vacant seat, no email, no postal address (`content/copy.ts`)
-- [ ] **Email flow copy and opt-in wording** (`content/copy.ts`). Bump the opt-in `version` if the wording changes.
+- [x] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)
+- [x] **Edge-case copy:** lookup errors, Speaker, vacant seat, no email, no postal address (`content/copy.ts`)
+- [x] **Email flow copy and opt-in wording** (`content/copy.ts`). Bump the opt-in `version` if the wording changes.
 - [x] **BCC:** none (decided 30 November 2026)
-- [ ] **Posted letter:** copy and footer line on or off (`content/postedLetter.ts`). Consent line set to “I agree to my letter being printed and posted” (30 November 2026).
+- [x] **Posted letter:** copy and footer line on or off (`content/postedLetter.ts`). Consent line set to “I agree to my letter being printed and posted” (30 November 2026).
 - [x] **Transactional emails:** not used. No email provider (decided 30 November 2026).
 - [x] **Minister's address:** FCDO, King Charles Street, London SW1A 2AH (decided 30 November 2026)
 - [x] **Action summaries** (`content/actions.ts`): approved with “the Minister for European Relations” (11 December 2026)
 - [x] **Five new sectors' paragraphs** (charity and non-profit, health and social care, education, energy, tech and software), approved 11 December 2026 (`content/letters/`, `inputs/letters.md`)
 - [x] **Sharing image** (`app/opengraph-image.tsx`) and **thank-you share wording** (`content/share.ts`), approved 11 December 2026
-- [ ] **Sector-to-ONS mapping** (`content/sectors.ts`)
-- [ ] **Flagged words list** (`content/moderation.ts`)
+- [x] **Sector-to-ONS mapping** (`content/sectors.ts`)
+- [x] **Flagged words list** (`content/moderation.ts`)
 - [x] **Retention period:** indefinite (decided 30 November 2026). The retention job runs but removes nothing.
 - [x] **Northern Ireland letter wording:** a Windsor Framework paragraph (“does not go far enough”) is added to every NI letter; approved 30 November 2026 (`content/letters/shared.ts`). Earlier note: NI is now included, but under the Windsor Framework NI goods already move to the EU without customs checks, so parts of some sector letters (food and drink, manufacturing, wholesale, retail) may not be accurate for NI businesses. Decide whether NI needs its own wording (`content/letters/`). See `phase0/phase0-report.md`, open question 3.
 - [x] **Letter wording sign-off:** Joshua accepted the letters as written on 30 November 2026, including the nine claims in the fact-check table without further sourcing.

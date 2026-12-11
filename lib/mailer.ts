@@ -1,8 +1,8 @@
 /**
  * Transactional email (confirmation links, "your letter has been posted").
  *
- * The provider isn't chosen yet ([TODO JOSHUA: confirm provider and account]). Until it
- * is, emails go to a development outbox: kept in memory and shown at /dev/outbox when
+ * No provider is used (decision 30 November 2026). Until one is added,
+ * emails go to a development outbox: kept in memory and shown at /dev/outbox when
  * running locally. On the live site, sending fails loudly instead of silently dropping.
  */
 export type OutgoingEmail = { to: string; subject: string; text: string };

@@ -1,9 +1,9 @@
 /**
  * Settings and copy for the "Send a posted letter" action.
- * All [TODO JOSHUA: approve] unless noted.
+ * Wording approved by Joshua, 11 December 2026.
  */
 
-/** Small line at the foot of every posted letter. [TODO JOSHUA: include or not, and wording] */
+/** Small line at the foot of every posted letter. Kept off (Joshua's decision, 11 December 2026). */
 export const letterFooter = {
   enabled: false,
   text: "Sent via commonsensedeal.com, a Best for Britain campaign",
@@ -106,9 +106,9 @@ export const confirmCopy = {
   homeLink: "Go to the home page",
 };
 
-/** Transactional emails. [TODO JOSHUA: approve] */
+/** Transactional emails. Not used: no email provider (decision 30 November 2026). */
 export const emailCopy = {
-  from: "Common Sense Deal <letters@[TODO JOSHUA: sending domain]>",
+  from: "Common Sense Deal <letters@example.invalid>", // set a real sending domain if emails are switched on
   confirm: {
     subject: "Confirm your letter to {recipient}",
     body: [

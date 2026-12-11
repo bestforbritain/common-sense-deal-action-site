@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 /**
  * The sharing image (WhatsApp, LinkedIn, X, Facebook…), drawn in the site's own style:
  * navy background, Barlow, the red ‘COMMON SENSE’ DEAL block. Added 11 December 2026.
- * [TODO JOSHUA: approve design]
+ * Design approved by Joshua, 11 December 2026.
  */
 export const alt = "Tell your MP what a ‘Common Sense’ Deal would mean for your business. A Best for Britain campaign.";
 export const size = { width: 1200, height: 630 };

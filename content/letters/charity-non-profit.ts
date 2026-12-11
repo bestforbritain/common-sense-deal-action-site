@@ -1,6 +1,6 @@
 import { defineSectorLetters } from "./define";
 
-// Word for word from inputs/letters.md, "Charity and non-profit". Drafted 11 December 2026, awaiting sign-off.
+// Word for word from inputs/letters.md, "Charity and non-profit". Approved by Joshua, 11 December 2026.
 export default defineSectorLetters({
   sectorNoun: "charity and non-profit",
   openingPhrase: "a charity or non-profit organisation",

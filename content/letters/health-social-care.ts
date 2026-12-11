@@ -1,6 +1,6 @@
 import { defineSectorLetters } from "./define";
 
-// Word for word from inputs/letters.md, "Health and social care". Drafted 11 December 2026, awaiting sign-off.
+// Word for word from inputs/letters.md, "Health and social care". Approved by Joshua, 11 December 2026.
 export default defineSectorLetters({
   sectorNoun: "health and social care",
   openingPhrase: "a health and social care organisation",

@@ -1,6 +1,6 @@
 /**
  * The thank-you screen's sharing options, shown after someone sends a letter or email
- * (feedback, 11 December 2026). [TODO JOSHUA: approve wording]
+ * (feedback, 11 December 2026). Wording approved by Joshua, 11 December 2026.
  * The link shared is the site's home page.
  */
 export const shareCopy = {

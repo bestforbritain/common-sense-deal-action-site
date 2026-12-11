@@ -21,7 +21,7 @@ export const actions: readonly ActionConfig[] = [
   {
     id: "email-mp",
     title: "Email your MP",
-    summary: "Send a letter about your sector from your own email account. [TODO JOSHUA: approve]",
+    summary: "Send a letter about your sector from your own email account.",
     enabled: true,
     order: 2,
     revealLabel: "Want to send a longer message? Send an email instead",
@@ -29,7 +29,7 @@ export const actions: readonly ActionConfig[] = [
   {
     id: "posted-letter",
     title: "Send a posted letter",
-    summary: "Write to your MP or the Minister, and we’ll print and post your letter for free. [TODO JOSHUA: approve]",
+    summary: "Write to your MP or the Minister for European Relations, and we’ll print and post your letter for free.",
     enabled: true,
     order: 1,
   },

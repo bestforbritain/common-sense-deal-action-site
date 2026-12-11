@@ -57,8 +57,14 @@ export const postedCopy = {
   previewing: "Making your preview…",
   previewHeading: "Your letter as it will be posted",
   previewIntro: "This is exactly what we’ll print and post. If you change anything, preview it again.",
-  previewFrameTitle: "Preview of your letter",
-  previewDownload: "Open the preview as a PDF",
+  previewDownload: "Download the letter as a PDF",
+  // Sticky step indicator (feedback, 11 December 2026).
+  steps: { label: "Steps to send your letter", details: "Your details", letter: "Your letter", check: "Check and send" },
+  checkHeading: "Check and send",
+  // Shown as the letter nears a full page (about 2,400 characters; a page holds about 2,800).
+  nearlyFull: "Your letter is nearly a full page.",
+  overFull: "Your letter may be too long for one page.",
+  emailInstead: "To send a longer message, email your MP",
   previewStale: "You’ve changed your letter since the preview. Preview it again before you send it.",
   tooLong: "Your letter is too long to fit on one side of A4. Shorten it, then preview it again.",
   consent: "I agree to my letter being printed and posted",

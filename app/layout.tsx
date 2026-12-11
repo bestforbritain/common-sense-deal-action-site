@@ -17,6 +17,9 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   title: copy.meta.title,
   description: copy.meta.description,
+  // The image comes from app/opengraph-image.tsx; Next adds it to every page.
+  openGraph: { title: copy.meta.title, description: copy.meta.description, type: "website", locale: "en_GB", siteName: "A ‘Common Sense’ Deal with Europe" },
+  twitter: { card: "summary_large_image", title: copy.meta.title, description: copy.meta.description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

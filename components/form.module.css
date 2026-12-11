@@ -218,3 +218,9 @@
   background: var(--colour-navy);
   color: var(--colour-white);
 }
+
+/* A note under a checkbox, lined up with its label (e.g. the privacy link by the opt-in). */
+.checkboxNote {
+  margin: -1rem 0 1.5rem 2.25rem;
+  font-size: 0.9375rem;
+}

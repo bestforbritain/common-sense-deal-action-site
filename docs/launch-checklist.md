@@ -15,7 +15,9 @@ Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time o
 - [ ] **Posted letter:** copy and footer line on or off (`content/postedLetter.ts`). Consent line set to “I agree to my letter being printed and posted” (30 November 2026).
 - [x] **Transactional emails:** not used. No email provider (decided 30 November 2026).
 - [x] **Minister's address:** FCDO, King Charles Street, London SW1A 2AH (decided 30 November 2026)
-- [ ] **Action summaries** (`content/actions.ts`)
+- [x] **Action summaries** (`content/actions.ts`): approved with “the Minister for European Relations” (11 December 2026)
+- [ ] **Five new sectors' paragraphs** (charity and non-profit, health and social care, education, energy, tech and software), drafted 11 December 2026 (`content/letters/`, `inputs/letters.md`)
+- [ ] **Sharing image** (`app/opengraph-image.tsx`) and **thank-you share wording** (`content/share.ts`), drafted 11 December 2026
 - [ ] **Sector-to-ONS mapping** (`content/sectors.ts`)
 - [ ] **Flagged words list** (`content/moderation.ts`)
 - [x] **Retention period:** indefinite (decided 30 November 2026). The retention job runs but removes nothing.

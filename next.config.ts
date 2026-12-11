@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
   // also rebuild PDFs when staff correct a letter.
   outputFileTracingIncludes: {
     "/api/letters/**": ["./lib/pdf/fonts/*.ttf"],
+    "/opengraph-image": ["./lib/og/fonts/*.woff"],
     "/admin/**": ["./lib/pdf/fonts/*.ttf", "./node_modules/dictionary-en-gb/index.aff", "./node_modules/dictionary-en-gb/index.dic"],
   },
   images: {

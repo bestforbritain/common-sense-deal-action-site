@@ -6,10 +6,11 @@ import { personalParagraphPrompt } from "@/content/letters";
 import type { Sector } from "@/content/sectors";
 import type { Constituency, Mp } from "@/lib/constituencies/types";
 import { composeLink, type ComposeTarget } from "@/lib/emailLinks";
-import { buildLetter, buildSubject, letterTokens, PERSONAL_PARAGRAPH_MAX, type SenderDetails } from "@/lib/letters";
+import { buildLetterParts, buildSubject, joinLetterParts, letterTokens, PERSONAL_PARAGRAPH_MAX, rebaseLetter, type LetterPart } from "@/lib/letters";
 import type { VerifiedPostcode } from "@/lib/client/lookup";
 import { TextField } from "../TextField";
 import { EmailSentForm } from "./EmailSentForm";
+import { useSenderDraft } from "./draft";
 import formStyles from "../form.module.css";
 import styles from "./actions.module.css";
 
@@ -21,7 +22,9 @@ const CAMPAIGN_BCC: string | null = null;
 
 /**
  * Email your MP: details → editable letter → open in the sender's own email account.
- * The letter follows the details until the sender edits it; after that, their edits win.
+ * The letter follows the details until the sender edits it; after that, their edits win,
+ * but changes to the details or story still flow into the paragraphs they didn't touch.
+ * Details and story typed into the posted letter carry over when this form opens.
  */
 export function EmailComposer({
   constituency,
@@ -34,26 +37,21 @@ export function EmailComposer({
   mp: Mp & { email: string };
   verified: VerifiedPostcode;
 }) {
-  const [sender, setSender] = useState<SenderDetails>({
-    senderName: "",
-    role: "",
-    businessName: "",
-    businessAddress: verified.postcode,
-  });
-  const [personal, setPersonal] = useState("");
-  const [editedLetter, setEditedLetter] = useState<string | null>(null);
+  // Details and story are shared with the posted letter (./draft.tsx).
+  const { sender, updateSender, personal, setPersonal } = useSenderDraft(verified.postcode);
+  const [edit, setEdit] = useState<{ text: string; basis: LetterPart[] } | null>(null);
   const [editedSubject, setEditedSubject] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [gapsError, setGapsError] = useState("");
   const firstFieldRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
 
   const tokens = letterTokens({ sectorSlug: sector.slug, constituency: constituency.name, mp, sender });
-  const suggestedLetter = buildLetter({ sectorSlug: sector.slug, recipient: "mp", tokens, personalParagraph: personal, northernIreland: constituency.nation === "northern-ireland" });
-  const letter = editedLetter ?? suggestedLetter;
+  const parts = buildLetterParts({ sectorSlug: sector.slug, recipient: "mp", tokens, personalParagraph: personal, northernIreland: constituency.nation === "northern-ireland" });
+  const letter = edit ? rebaseLetter(edit.text, edit.basis, parts) : joinLetterParts(parts);
   const subject = editedSubject ?? buildSubject(tokens);
   const email = { to: mp.email, subject, body: letter, bcc: CAMPAIGN_BCC };
 
-  const update = (key: keyof SenderDetails) => (value: string) => setSender((s) => ({ ...s, [key]: value }));
+  const update = updateSender;
 
   /** Stops sending while the letter still contains "[your name]"-style gaps. */
   function hasGaps(): boolean {
@@ -129,16 +127,16 @@ export function EmailComposer({
         multiline
         rows={22}
         value={letter}
-        onChange={setEditedLetter}
+        onChange={(value) => setEdit({ text: value, basis: parts })}
         wide
       />
-      {(editedLetter !== null || editedSubject !== null) && (
+      {(edit !== null || editedSubject !== null) && (
         <p>
           <button
             type="button"
             className={formStyles.linkButton}
             onClick={() => {
-              setEditedLetter(null);
+              setEdit(null);
               setEditedSubject(null);
             }}
           >

@@ -70,9 +70,11 @@ Yours sincerely,
 
 ### Personal paragraph prompt
 
-Label: How has the current deal with the EU affected your business? (optional)
+Label: Add your story to the letter (optional)
 
-Hint: For example, orders you've lost, paperwork you now fill in, or staff you can't recruit. Up to 1,000 characters.
+Hint: We’ll add this to your letter as its own paragraph. Write it as you’d say it to your MP, for example: ‘Since 2021 we’ve lost two customers in France because of customs paperwork.’
+
+(Changed 11 December 2026 after feedback.)
 
 ### Email subject line (MP email only)
 
@@ -155,6 +157,44 @@ Professional and financial services firms lost much of their easy access to EU c
 {sectorNoun}: construction
 
 Construction firms rely on skilled workers and on materials, many of which come from Europe. Since freedom of movement ended, recruiting tradespeople has become harder, and imported materials and equipment now come with customs paperwork, delays and extra costs that push up the price of every project. EU membership would help close the skills gap and cut the cost and delay of getting materials on site.
+
+<!-- The five sectors below were drafted on 11 December 2026 and await sign-off. -->
+
+### Charity and non-profit
+
+{sectorNoun}: charity and non-profit
+
+Opening says “a charity or non-profit organisation” instead of “a {sectorNoun} business”.
+
+Charities and non-profits have felt the change too. Since the UK left the EU, many have lost EU funding they relied on, recruiting staff and volunteers from Europe has become harder, and buying equipment and supplies from Europe now comes with extra paperwork and cost. EU membership would make it easier for organisations like ours to work with partners across Europe and spend more of our money on the people we help.
+
+### Health and social care
+
+{sectorNoun}: health and social care
+
+Opening says “a health and social care organisation” instead of “a {sectorNoun} business”.
+
+Health and social care has relied on staff from Europe for years. Since freedom of movement ended, recruiting nurses, carers and other staff from the EU has become harder and more expensive, and vacancies are hard to fill. Medicines and medical supplies from Europe now come with extra paperwork. EU membership would make it easier to recruit the staff we need and keep supplies flowing.
+
+### Education
+
+{sectorNoun}: education
+
+Opening says “an education provider” instead of “a {sectorNoun} business”.
+
+Education has lost out since the UK left the EU. Fewer students from Europe come to study here, recruiting teaching and research staff from the EU has become harder, and taking part in European exchange and research programmes has been more difficult. EU membership would make it easier to study, teach and work together across Europe.
+
+### Energy
+
+{sectorNoun}: energy
+
+Energy is a shared challenge across Europe. Since the UK left the EU, it has been outside the EU's internal energy market, and trading electricity with our neighbours has become less efficient. Equipment and parts from Europe now come with extra paperwork. EU membership would make it easier and cheaper to share energy across borders and invest in the networks we need.
+
+### Tech and software
+
+{sectorNoun}: tech
+
+Tech businesses depend on talent and customers across Europe. Since freedom of movement ended, hiring people from the EU has become slower and more expensive, and selling into the EU means more paperwork and different rules to follow. EU membership would make it easier to hire the people we need and grow across Europe's single market.
 
 ### Other
 

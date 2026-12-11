@@ -80,7 +80,7 @@
   margin-top: 2rem;
 }
 
-.previewFrame {
+.previewFrameUnused {
   display: block;
   width: 100%;
   max-width: 40rem;
@@ -118,4 +118,195 @@
 .revealButton:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
+}
+
+/* Sticky step indicator (posted letter). */
+.steps {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 1rem;
+  padding: 0.625rem 0;
+  background: var(--colour-white);
+  border-bottom: 2px solid var(--colour-navy);
+}
+
+.steps ol {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.steps a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+.steps li[data-state="current"] a,
+.steps li[data-state="done"] a {
+  opacity: 1;
+}
+
+.steps a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.stepNumber {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--colour-navy);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+}
+
+.steps li[data-state="current"] .stepNumber {
+  background: var(--colour-red);
+  border-color: var(--colour-red);
+  color: var(--colour-white);
+}
+
+.steps li[data-state="done"] .stepNumber {
+  background: var(--colour-navy);
+  color: var(--colour-white);
+}
+
+/* Keep step headings clear of the sticky bar when jumped to. */
+.stepAnchor {
+  scroll-margin-top: 4rem;
+}
+
+.lengthWarning {
+  margin: -0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--colour-red);
+  background: var(--colour-cream);
+}
+
+/* Plain on-screen version of the posted letter. */
+.letterPaper {
+  max-width: 40rem;
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 2px solid var(--colour-navy);
+  background: var(--colour-white);
+  color: #000;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.letterTop {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.letterRecipient,
+.letterhead {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+}
+
+.letterRecipient {
+  align-self: flex-end;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.875rem;
+}
+
+.letterhead {
+  margin-left: auto;
+  text-align: right;
+}
+
+.letterhead strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Headings that receive focus from code (not from Tab) don't need a focus box. */
+.stepHeading[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.letterhead hr {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid #000;
+}
+
+.letterBody p,
+.letterBody p:last-child {
+  margin: 0 0 0.75rem;
+  white-space: pre-line;
+}
+
+.letterSubject {
+  font-weight: 700;
+}
+
+/* Thank-you screen sharing. */
+.share {
+  margin-top: 1.5rem;
+}
+
+.shareList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--colour-navy);
+  background: var(--colour-white);
+  color: var(--colour-navy);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shareButton:hover {
+  background: var(--colour-navy);
+  color: var(--colour-white);
+}
+
+.shareButton:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.shareStatus:empty {
+  display: none;
 }

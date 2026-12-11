@@ -10,7 +10,7 @@
 
 export const copy = {
   meta: {
-    title: "Write to your MP or the Minister | A ‘Common Sense’ Deal with Europe",
+    title: "Write to your MP or the Minister for European Relations | A ‘Common Sense’ Deal with Europe",
     description: "Tell them why EU membership is common sense for your business.",
   },
 
@@ -155,6 +155,9 @@ export const copy = {
       // [TODO JOSHUA: approve opt-in wording]. Bump `version` whenever the wording changes.
       version: "draft-2026-11-26",
       optIn: "Keep me updated by email about Best for Britain’s campaigns. You can unsubscribe at any time.",
+      // Shown next to the opt-in box (feedback, 11 December 2026).
+      privacyLink: "Read our privacy notice",
+      privacyUrl: "https://bestforbritain.org/privacy_policy/",
       emailMissing: "Enter your email address, or untick the box",
       emailFormat: "Enter an email address in the right format, like name@example.com",
     },

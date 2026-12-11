@@ -29,8 +29,9 @@ export const northernIrelandParagraph =
 export const signOff: string[] = ["Yours sincerely,", "{senderName}", "{role}, {businessName}", "{businessAddress}"];
 
 export const personalParagraphPrompt = {
-  label: "How has the current deal with the EU affected your business? (optional)",
-  hint: "For example, orders you've lost, paperwork you now fill in, or staff you can't recruit. Up to 1,000 characters.",
+  // Feedback, 11 December 2026: make clear the story goes into the letter.
+  label: "Add your story to the letter (optional)",
+  hint: "We’ll add this to your letter as its own paragraph. Write it as you’d say it to your MP, for example: ‘Since 2021 we’ve lost two customers in France because of customs paperwork.’",
 };
 
 export const emailSubject = {

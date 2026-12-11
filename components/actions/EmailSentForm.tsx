@@ -6,6 +6,7 @@ import type { Sector } from "@/content/sectors";
 import type { Constituency } from "@/lib/constituencies/types";
 import { isEmailFormat } from "@/lib/validation";
 import { TextField } from "../TextField";
+import { ShareActions } from "./ShareActions";
 import { Turnstile } from "../Turnstile";
 import formStyles from "../form.module.css";
 import styles from "./actions.module.css";
@@ -52,8 +53,11 @@ export function EmailSentForm({ constituency, sector, mpName }: { constituency: 
 
   if (state === "done") {
     return (
-      <div className={styles.sent} role="status">
-        <p className={styles.sentThanks}>{fill(text.sentThanks, { name: mpName })}</p>
+      <div className={styles.sent}>
+        <p className={styles.sentThanks} role="status">
+          {fill(text.sentThanks, { name: mpName })}
+        </p>
+        <ShareActions />
       </div>
     );
   }
@@ -69,6 +73,11 @@ export function EmailSentForm({ constituency, sector, mpName }: { constituency: 
         <input id="email-optin" type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} />
         <label htmlFor="email-optin">{text.marketing.optIn}</label>
       </div>
+      <p className={formStyles.checkboxNote}>
+        <a href={text.marketing.privacyUrl} target="_blank" rel="noopener">
+          {text.marketing.privacyLink}
+        </a>
+      </p>
       {optIn && (
         <TextField
           id="email-optin-address"

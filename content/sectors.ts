@@ -1,5 +1,6 @@
 /**
- * Business sectors, in the order they appear in the form. The list is confirmed in the brief.
+ * Business sectors, in the order they appear in the form. The list is confirmed in the brief;
+ * charity, health and social care, education, energy and tech were added on 11 December 2026.
  *
  * `onsGroups` maps each sector to the ONS broad industry group(s) used in the
  * Commons Library's UK Business Counts data, so sector statistics can be added later.
@@ -46,6 +47,11 @@ export const sectors: readonly Sector[] = [
   { slug: "creative-media-digital", name: "Creative, media and digital", onsGroups: ["Information & communication"] },
   { slug: "professional-financial", name: "Professional and financial services", onsGroups: ["Professional, scientific & technical", "Financial & insurance"] },
   { slug: "construction", name: "Construction", onsGroups: ["Construction"] },
+  { slug: "charity-non-profit", name: "Charity and non-profit", onsGroups: [] },
+  { slug: "health-social-care", name: "Health and social care", onsGroups: ["Health"] },
+  { slug: "education", name: "Education", onsGroups: ["Education"] },
+  { slug: "energy", name: "Energy", onsGroups: ["Mining, quarrying & utilities"] },
+  { slug: "tech-software", name: "Tech and software", onsGroups: ["Information & communication"] },
   { slug: "other", name: "Other", onsGroups: [] },
 ];
 

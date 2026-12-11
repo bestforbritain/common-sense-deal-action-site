@@ -8,6 +8,11 @@ import foodAndDrink from "./food-and-drink";
 import hospitalityTourism from "./hospitality-tourism";
 import manufacturingEngineering from "./manufacturing-engineering";
 import other from "./other";
+import charityNonProfit from "./charity-non-profit";
+import healthSocialCare from "./health-social-care";
+import education from "./education";
+import energy from "./energy";
+import techSoftware from "./tech-software";
 import professionalFinancial from "./professional-financial";
 import retail from "./retail";
 import transportLogistics from "./transport-logistics";
@@ -27,6 +32,11 @@ export const lettersBySector: Record<string, SectorLetters> = {
   "creative-media-digital": creativeMediaDigital,
   "professional-financial": professionalFinancial,
   construction,
+  "charity-non-profit": charityNonProfit,
+  "health-social-care": healthSocialCare,
+  "education": education,
+  "energy": energy,
+  "tech-software": techSoftware,
   other,
 };
 

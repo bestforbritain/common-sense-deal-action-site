@@ -85,3 +85,23 @@ describe("letterhead email", () => {
     expect(without.ok && withEmail.ok && without.sha256 !== withEmail.sha256).toBe(true);
   });
 });
+
+describe("every sector fits on one page", () => {
+  it("with the NI paragraph, the letterhead and a full 1,000-character story", async () => {
+    const { sectors } = await import("@/content/sectors");
+    for (const { slug } of sectors) {
+      for (const recipient of ["mp", "minister"] as const) {
+        const text = buildLetter({
+          sectorSlug: slug,
+          recipient,
+          tokens: letterTokens({ sectorSlug: slug, constituency: "Belfast South and Mid Down", mp: { addressAs: null, displayName: "Claire Hanna" }, sender }),
+          personalParagraph: "We export cheese to France. ".repeat(36).slice(0, 1000),
+          signOffAddress: false,
+          northernIreland: true,
+        });
+        const result = await renderLetterPdf(text, { ...sender, email: "sam@example.com", date: new Date(), subject: "EU membership and my business" });
+        expect(result.ok, `${slug} ${recipient}`).toBe(true);
+      }
+    }
+  }, 60_000);
+});

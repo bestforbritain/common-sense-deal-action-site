@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { copy, fill } from "@/content/copy";
+import { useActionDraft } from "./draft";
 import type { ActionProps } from "./registry";
 import { EmailComposer } from "./EmailComposer";
 import styles from "./actions.module.css";
@@ -9,7 +9,8 @@ import styles from "./actions.module.css";
 /** Email your MP: availability rules, then the composer once the postcode is confirmed. */
 export function EmailMpAction({ title, summary, constituency, sector, verified, revealLabel }: ActionProps) {
   const { mp } = constituency;
-  const [open, setOpen] = useState(!revealLabel);
+  const { emailOpen, openEmail } = useActionDraft();
+  const open = !revealLabel || emailOpen;
   // Vacant seat: the MP card already explains; there's nobody to email.
   if (!mp) return null;
   // Behind a button: offered only when there's an email address to write to.
@@ -17,11 +18,7 @@ export function EmailMpAction({ title, summary, constituency, sector, verified, 
   if (!open) {
     return (
       <div className={styles.reveal}>
-        <button type="button" className={styles.revealButton} aria-controls="action-email-mp-section" aria-expanded="false" onClick={() => {
-            setOpen(true);
-            // Move focus to the email section that has just opened.
-            requestAnimationFrame(() => document.getElementById("action-email-mp-section")?.focus());
-          }}>
+        <button type="button" className={styles.revealButton} aria-controls="action-email-mp-section" aria-expanded="false" onClick={openEmail}>
           {revealLabel}
         </button>
       </div>

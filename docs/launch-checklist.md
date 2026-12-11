@@ -4,11 +4,13 @@ Work through this top to bottom. **Live posting is switched on only when Joshua 
 
 ## 1. Decisions and wording (Joshua)
 
+The remaining wording is collected for sign-off in the doc “Common Sense Deal: wording sign-off” (https://claude.ai/artifact/LYmGQBvgzZ51dSgKAHxmkD), 11 December 2026.
+
 Every placeholder is marked `[TODO JOSHUA: …]` in the code. Open at the time of writing:
 
 - [x] **Logo:** rebuilt in code (11 December 2026) with the tagline “Tell your MP why EU membership makes sense for your business.” (`content/copy.ts` → `header`)
 - [x] **Home page:** headline, intro line, heading above the copy, page title and description (`content/copy.ts`)
-- [ ] **Panel figures:** wording with "in the long run" (`content/copy.ts`)
+- [x] **Panel figures:** settled by the final home page copy (1 December 2026)
 - [ ] **Footer:** links (contact link set to info@bestforbritain.org on 30 November) (`content/copy.ts`)
 - [ ] **Edge-case copy:** lookup errors, Speaker, vacant seat, no email, no postal address (`content/copy.ts`)
 - [ ] **Email flow copy and opt-in wording** (`content/copy.ts`). Bump the opt-in `version` if the wording changes.
